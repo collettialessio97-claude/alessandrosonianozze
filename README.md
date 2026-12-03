@@ -9,8 +9,9 @@ inviti/                       ← pubblicato online (ogni cartella = un invito)
     luogo.jpg                 ← foto della location
     musica.mp3                ← musica (ora: carillon provvisorio)
     stampa-qr.html            ← cartoncini QR da stampare (generati, vedi sotto)
-google-apps-script/Codice.gs  ← script da far installare agli sposi (conferme + foto su Drive)
-docs/guida-sposi.md           ← guida passo passo per gli sposi
+  guida/index.html            ← guida per gli sposi (/guida/): attivano conferme e foto sul loro Drive
+google-apps-script/Codice.gs  ← codice del modello Google che gli sposi copiano
+docs/modello-google.md        ← come creare il modello (una volta) e flusso per ogni coppia
 strumenti/qr_foto.py          ← genera i cartoncini QR
 netlify.toml                  ← configurazione pubblicazione
 ```
@@ -19,7 +20,7 @@ netlify.toml                  ← configurazione pubblicazione
 1. Copia una cartella esistente in `inviti/<nome1>-<nome2>/`.
 2. Modifica `config.js`, sostituisci `luogo.jpg` e `musica.mp3`.
 3. Pubblica (push su GitHub, Netlify si aggiorna da solo) e manda la bozza agli sposi.
-4. Manda agli sposi `Codice.gs` (con `SPOSI` aggiornato) e la guida `docs/guida-sposi.md`.
+4. Manda agli sposi il link `https://<sito>/guida/` (o guidali in videochiamata).
 5. Quando ti mandano l'URL `/exec`, mettilo in `appsScript` dentro `config.js` e pubblica.
 6. Genera i cartoncini QR:
    ```

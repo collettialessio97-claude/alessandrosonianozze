@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attiva la raccolta di conferme e foto</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script>
+  /* Link al progetto modello (condiviso "Chiunque abbia il link · Visualizzatore").
+     Vedi docs/modello-google.md */
+  const LINK_MODELLO = "";
+</script>
+<style>
+  :root{--carta:#FBF8F1;--carta2:#F3EEE4;--carta3:#E9E3D7;--inchiostro:#3A3530;--testo:#6A635B;--salvia:#6B7A66;--oro:#9B8B6F;--oro-chiaro:#D4C5B0;
+    --serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(ellipse at 50% 0,var(--carta2),var(--carta) 50%);color:var(--inchiostro);font-family:var(--sans);font-weight:300;line-height:1.7;padding:3.5rem 1.3rem 4rem}
+  main{max-width:640px;margin:0 auto}
+  header{text-align:center;margin-bottom:2.5rem}
+  .occhiello{font-size:.72rem;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--oro)}
+  h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2.1rem,8vw,2.8rem);line-height:1.15;margin:.6rem 0 1rem}
+  header p{color:var(--testo)}
+  .riassunto{display:flex;justify-content:center;gap:1.6rem;margin-top:1.4rem;font-size:.85rem;color:var(--testo);flex-wrap:wrap}
+  .riassunto b{font-family:var(--serif);font-size:1.5rem;font-weight:500;color:var(--inchiostro);display:block;line-height:1}
+  .nota{background:#fff;border:1px solid var(--oro-chiaro);padding:1rem 1.2rem;margin:0 0 2rem;font-size:.92rem}
+  ol.passi{list-style:none;counter-reset:p}
+  ol.passi>li{counter-increment:p;position:relative;background:#fff;border:1px solid var(--carta3);padding:1.6rem 1.4rem 1.6rem 4.4rem;margin-bottom:1rem}
+  ol.passi>li::before{content:counter(p);position:absolute;left:1.3rem;top:1.4rem;width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--oro-chiaro);
+    display:grid;place-items:center;font-family:var(--serif);font-size:1.3rem;color:var(--oro)}
+  h2{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.2;margin-bottom:.6rem}
+  ul.sub{margin:.4rem 0 0 1.1rem}
+  ul.sub li{margin:.25rem 0}
+  .tasto{display:inline-block;padding:0 .45em;border:1px solid var(--carta3);border-radius:4px;background:var(--carta);font-weight:400;font-size:.9em;white-space:nowrap}
+  .bottone{display:inline-block;margin-top:1rem;padding:.95rem 1.7rem;background:var(--oro);color:#fff;text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+  .bottone[aria-disabled=true]{opacity:.45;pointer-events:none}
+  .tranquilli{font-size:.88rem;color:var(--testo);margin-top:.7rem;border-left:2px solid var(--oro-chiaro);padding-left:.8rem}
+  details{background:#fff;border:1px solid var(--carta3);margin-top:.6rem}
+  summary{cursor:pointer;padding:1rem 1.2rem;font-family:var(--serif);font-size:1.15rem}
+  details p{padding:0 1.2rem 1.1rem;color:var(--testo);font-size:.93rem}
+  .fine{text-align:center;margin-top:2.6rem}
+  .fine .script{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--salvia)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="occhiello">Il vostro invito</div>
+    <h1>Attiviamo la raccolta di conferme e foto</h1>
+    <p>Le conferme degli invitati e le foto della giornata arriveranno <strong>direttamente nel vostro Google Drive</strong>. Solo voi potrete vederle.</p>
+    <div class="riassunto"><div><b>5</b>minuti</div><div><b>1</b>volta sola</div><div><b>0</b>costi</div></div>
+  </header>
+
+  <div class="nota">💻 Fatelo da un <strong>computer</strong>, con <strong>Chrome</strong>, collegati con <strong>un solo account Google</strong>: quello dove volete ricevere tutto. Se siete collegati con più account, usate una finestra in incognito ed entrate solo con quello giusto.</div>
+
+  <ol class="passi">
+    <li>
+      <h2>Fate la vostra copia</h2>
+      <a class="bottone" id="apri-modello" target="_blank" rel="noopener">Apri il modello</a>
+      <ul class="sub">
+        <li>Nella colonna a sinistra cliccate <span class="tasto">ⓘ Panoramica</span>.</li>
+        <li>In alto a destra cliccate l'icona <span class="tasto">⧉ Crea una copia</span>.</li>
+      </ul>
+      <p class="tranquilli">Si apre la vostra copia, nel vostro account. Non dovete modificare niente.</p>
+    </li>
+    <li>
+      <h2>Pubblicatela</h2>
+      <ul class="sub">
+        <li>In alto a destra: <span class="tasto">Esegui il deployment</span> → <span class="tasto">Nuovo deployment</span>.</li>
+        <li>Cliccate l'ingranaggio ⚙ accanto a "Seleziona tipo" → <span class="tasto">App web</span>.</li>
+        <li>Alla voce <strong>Chi ha accesso</strong> scegliete <span class="tasto">Chiunque</span>. "Esegui come" resta il vostro indirizzo.</li>
+        <li>Cliccate <span class="tasto">Esegui il deployment</span>.</li>
+      </ul>
+    </li>
+    <li>
+      <h2>Date il permesso</h2>
+      <ul class="sub">
+        <li><span class="tasto">Autorizza accesso</span> → scegliete il vostro account.</li>
+        <li>Se compare <em>"Google non ha verificato questa app"</em>: <span class="tasto">Avanzate</span> → <span class="tasto">Vai a … (non sicuro)</span>.</li>
+        <li><span class="tasto">Consenti</span>.</li>
+      </ul>
+      <p class="tranquilli">L'avviso è normale: l'"app" è la vostra copia, non l'ha pubblicata un'azienda. Il permesso serve solo a salvare conferme e foto nel vostro Drive.</p>
+    </li>
+    <li>
+      <h2>Mandateci il link</h2>
+      <ul class="sub">
+        <li>Sotto "App web" compare un link che finisce con <strong>/exec</strong>: cliccatelo.</li>
+        <li>Si apre la pagina <strong>"Tutto pronto!"</strong> con i pulsanti per il vostro foglio e la vostra cartella.</li>
+        <li>Copiate l'indirizzo di quella pagina e <strong>mandatecelo su WhatsApp</strong>. Al resto pensiamo noi.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2 style="text-align:center;margin:2.6rem 0 1rem">Domande frequenti</h2>
+  <details><summary>Dove vedo chi ha confermato?</summary><p>Nel foglio "Matrimonio … – Conferme" sul vostro Drive. Si aggiorna da solo; nella scheda "Leggimi" trovate il totale delle persone e il link alla cartella delle foto. Potete scaricarlo in Excel da File → Scarica.</p></details>
+  <details><summary>Chi può vedere foto e conferme?</summary><p>Solo voi. Gli invitati possono solo inviare: non vedono le foto degli altri né il foglio. Nemmeno noi abbiamo accesso al vostro Drive.</p></details>
+  <details><summary>Quanto spazio serve?</summary><p>L'account Google gratuito ha 15 GB, condivisi con Gmail e Google Foto. Con molti video si può riempire: in quel caso potete attivare Google One da 100 GB (circa 2 € al mese) anche solo per qualche mese.</p></details>
+  <details><summary>C'è un limite per i video?</summary><p>Massimo 35 MB per file, cioè circa 1–2 minuti di video dal telefono. Le foto non hanno problemi.</p></details>
+  <details><summary>Dopo il matrimonio?</summary><p>Quando avete raccolto tutto potete chiudere la raccolta: aprite la vostra copia su script.google.com → Esegui il deployment → Gestisci deployment → Archivia.</p></details>
+
+  <div class="fine"><div class="script">Grazie, e a presto!</div></div>
+</main>
+<script>
+  const a = document.getElementById("apri-modello");
+  if (LINK_MODELLO) a.href = LINK_MODELLO; else { a.setAttribute("aria-disabled", "true"); a.textContent = "Link in arrivo"; }
+</script>
+</body>
+</html>

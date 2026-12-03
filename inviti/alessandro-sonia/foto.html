@@ -115,7 +115,7 @@
     try {
       stato.textContent = "Preparo…";
       const est = (file.name.split(".").pop() || "").toLowerCase();
-      const corpo = JSON.stringify({ tipo: "foto", nome: $("#chi").value.trim(), file: file.name, mime: file.type || MIME[est] || "", dati: await leggi(file) });
+      const corpo = JSON.stringify({ tipo: "foto", sposi: `${I.sposi[0]} & ${I.sposi[1]}`, nome: $("#chi").value.trim(), file: file.name, mime: file.type || MIME[est] || "", dati: await leggi(file) });
       await new Promise((ok, ko) => {
         const x = new XMLHttpRequest();
         x.open("POST", I.appsScript);

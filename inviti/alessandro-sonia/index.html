@@ -562,7 +562,7 @@ dialog .bottone{justify-content:center;margin-top:.6rem}
     if (I.appsScript) {
       invia.disabled = true; invia.textContent = "Invio…";
       try {
-        const r = await fetch(I.appsScript, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "rsvp", ...f }) });
+        const r = await fetch(I.appsScript, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "rsvp", sposi: `${s1} & ${s2}`, ...f }) });
         if (!(await r.json()).ok) throw 0;
         form.outerHTML = `<p style="text-align:center;margin:1.6rem 0 .6rem;font-family:var(--serif);font-size:1.4rem;font-style:italic">${f.presenza === "Ci sarò" ? "Grazie! Non vediamo l'ora di festeggiare con voi." : "Grazie per avercelo fatto sapere, ci mancherete!"}</p>`;
       } catch { invia.disabled = false; invia.textContent = "Riprova"; alert("Invio non riuscito: controllate la connessione e riprovate."); }
