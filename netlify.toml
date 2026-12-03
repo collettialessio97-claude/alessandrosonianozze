@@ -5,3 +5,9 @@
   for = "/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# L'indirizzo principale apre direttamente l'invito
+[[redirects]]
+  from = "/"
+  to = "/alessandro-sonia/"
+  status = 302
