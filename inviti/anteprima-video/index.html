@@ -227,7 +227,7 @@ dialog .bottone{justify-content:center;margin-top:.6rem}
 <!-- ============ APERTURA (VIDEO) ============ -->
 <div id="apertura">
   <div class="scena" id="scena" role="button" tabindex="0" aria-label="Tocca per aprire l'invito">
-    <video id="video-ap" src="apertura.mp4" poster="apertura.jpg" muted playsinline webkit-playsinline preload="auto"></video>
+    <video id="video-ap" src="apertura.mp4#t=0.5" poster="apertura.jpg" muted playsinline webkit-playsinline preload="auto"></video>
     <div class="v-luce"></div>
     <div class="v-nomi">
       <div class="f-nome" data-sposo="0"></div>
@@ -524,6 +524,7 @@ dialog .bottone{justify-content:center;margin-top:.6rem}
     ap.classList.add("aperta");
     navigator.vibrate?.(15);
     video.playbackRate = VELOCITA;
+    if (video.currentTime < 0.5) video.currentTime = 0.5;   // i primi fotogrammi del file sono sgranati
     video.play().catch(finisci);                 // se il video non parte, si va al sito
     setTimeout(finisci, 9000);                   // rete lenta: non restare mai bloccati
   };
