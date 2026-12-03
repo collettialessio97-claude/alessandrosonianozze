@@ -1,0 +1,338 @@
+{
+  "sections": {
+    "apertura": {
+      "type": "hero-busta",
+      "settings": {
+        "occhiello": "Inviti digitali per il tuo matrimonio",
+        "titolo": "Il vostro sì, in una busta che si apre",
+        "testo": "<p>Un invito su misura da mandare su WhatsApp: busta con ceralacca, musica, conto alla rovescia, mappa, conferme e foto degli ospiti che arrivano direttamente nel vostro Google Drive.</p>",
+        "bottone_1": "Guarda la demo",
+        "bottone_2": "Pacchetti e prezzi",
+        "nota": "Nessun abbonamento · bozza in 5 giorni · modifiche incluse",
+        "nome_1": "Giulia",
+        "nome_2": "Marco",
+        "data_esempio": "18 · 09 · 2027",
+        "iniziale_1": "G",
+        "iniziale_2": "M",
+        "invito_tocco": "Tocca per aprire"
+      }
+    },
+    "demo": {
+      "type": "demo-invito",
+      "settings": {
+        "sfondo": "tinta",
+        "occhiello": "Provalo adesso",
+        "titolo": "Così lo riceveranno i vostri ospiti",
+        "testo": "<p>Tocca la busta sul telefono qui accanto: è un invito vero, uguale a quello che prepareremo per voi.</p>"
+      },
+      "blocks": {
+        "punto-1": {
+          "type": "punto",
+          "settings": {
+            "icona": "busta",
+            "titolo": "Busta animata",
+            "testo": "Ceralacca con le vostre iniziali, foglie che cadono e la vostra musica."
+          }
+        },
+        "punto-2": {
+          "type": "punto",
+          "settings": {
+            "icona": "clessidra",
+            "titolo": "Conto alla rovescia",
+            "testo": "Giorni, ore e minuti al vostro sì."
+          }
+        },
+        "punto-3": {
+          "type": "punto",
+          "settings": {
+            "icona": "mappa",
+            "titolo": "Luogo e programma",
+            "testo": "Foto della location, mappa e scaletta della giornata."
+          }
+        },
+        "punto-4": {
+          "type": "punto",
+          "settings": {
+            "icona": "conferma",
+            "titolo": "Conferme ordinate",
+            "testo": "Gli ospiti rispondono in un tocco, voi trovate tutto in un foglio Google."
+          }
+        }
+      },
+      "block_order": [
+        "punto-1",
+        "punto-2",
+        "punto-3",
+        "punto-4"
+      ]
+    },
+    "caratteristiche": {
+      "type": "caratteristiche",
+      "settings": {
+        "ancora": "invito",
+        "sfondo": "",
+        "occhiello": "Cosa c'è dentro",
+        "titolo": "Tutto quello che serve, niente carta"
+      },
+      "blocks": {
+        "voce-1": {
+          "type": "voce",
+          "settings": {
+            "icona": "busta",
+            "titolo": "Busta con ceralacca",
+            "testo": "Si apre al tocco con le vostre iniziali in oro, lo spago e un rametto di gypsophila."
+          }
+        },
+        "voce-2": {
+          "type": "voce",
+          "settings": {
+            "icona": "musica",
+            "titolo": "La vostra musica",
+            "testo": "Un brano accompagna l'apertura e la lettura dell'invito."
+          }
+        },
+        "voce-3": {
+          "type": "voce",
+          "settings": {
+            "icona": "mappa",
+            "titolo": "Luogo e mappa",
+            "testo": "Foto della location, indirizzo e indicazioni stradali in un tocco."
+          }
+        },
+        "voce-4": {
+          "type": "voce",
+          "settings": {
+            "icona": "anelli",
+            "titolo": "Programma e dress code",
+            "testo": "La scaletta della giornata e la palette di colori suggerita agli ospiti."
+          }
+        },
+        "voce-5": {
+          "type": "voce",
+          "settings": {
+            "icona": "drive",
+            "titolo": "Conferme nel vostro Drive",
+            "testo": "Ogni RSVP finisce in un foglio Google che solo voi potete vedere."
+          }
+        },
+        "voce-6": {
+          "type": "voce",
+          "settings": {
+            "icona": "foto",
+            "titolo": "Le foto degli ospiti",
+            "testo": "Cartoncini con QR sui tavoli: gli ospiti caricano foto e video direttamente nel vostro Drive."
+          }
+        },
+        "voce-7": {
+          "type": "voce",
+          "settings": {
+            "icona": "regalo",
+            "titolo": "Lista nozze",
+            "testo": "IBAN con copia in un tocco, senza doverlo dettare a nessuno."
+          }
+        },
+        "voce-8": {
+          "type": "voce",
+          "settings": {
+            "icona": "lucchetto",
+            "titolo": "I vostri dati restano vostri",
+            "testo": "Conferme e foto non passano dai nostri server: restano nel vostro Google Drive."
+          }
+        }
+      },
+      "block_order": [
+        "voce-1",
+        "voce-2",
+        "voce-3",
+        "voce-4",
+        "voce-5",
+        "voce-6",
+        "voce-7",
+        "voce-8"
+      ]
+    },
+    "come_funziona": {
+      "type": "passaggi",
+      "settings": {
+        "ancora": "come-funziona",
+        "sfondo": "scura",
+        "occhiello": "Come funziona",
+        "titolo": "Dal sì all'invito in quattro passi"
+      },
+      "blocks": {
+        "passo-1": {
+          "type": "passo",
+          "settings": {
+            "titolo": "Scegliete il pacchetto",
+            "testo": "Acquistate online in pochi minuti, con carta, PayPal o Apple Pay."
+          }
+        },
+        "passo-2": {
+          "type": "passo",
+          "settings": {
+            "titolo": "Raccontateci di voi",
+            "testo": "Dopo l'acquisto compilate un breve modulo: nomi, data, luogo, programma, colori."
+          }
+        },
+        "passo-3": {
+          "type": "passo",
+          "settings": {
+            "titolo": "Ricevete la bozza",
+            "testo": "Entro 5 giorni lavorativi vi mandiamo il link. Le modifiche sono incluse."
+          }
+        },
+        "passo-4": {
+          "type": "passo",
+          "settings": {
+            "titolo": "Inviatelo a tutti",
+            "testo": "Un link da mandare su WhatsApp o per email. Conferme e foto arrivano nel vostro Drive."
+          }
+        }
+      },
+      "block_order": [
+        "passo-1",
+        "passo-2",
+        "passo-3",
+        "passo-4"
+      ]
+    },
+    "pacchetti": {
+      "type": "pacchetti",
+      "settings": {
+        "ancora": "pacchetti",
+        "sfondo": "tinta",
+        "occhiello": "Pacchetti e prezzi",
+        "titolo": "Un prezzo chiaro, una volta sola",
+        "testo": "<p>Nessun abbonamento: l'invito resta online fino a tre mesi dopo le nozze.</p>",
+        "nota": "<p>Prezzi IVA inclusa. Vi serve qualcosa di diverso? <a href=\"/pages/contatti\">Scriveteci</a>.</p>"
+      },
+      "blocks": {
+        "pacchetto-1": {
+          "type": "pacchetto",
+          "settings": {
+            "nome": "Essenziale",
+            "descrizione": "L'invito animato, pronto da condividere.",
+            "prezzo_manuale": "€ 149",
+            "bottone": "Scegli Essenziale",
+            "voci": "Busta animata con ceralacca e iniziali\nConto alla rovescia, luogo con mappa, programma\nDress code con palette di colori\nConferme via WhatsApp\nLista nozze con IBAN\n1 giro di modifiche\n-Conferme nel vostro Google Drive\n-Pagina foto con cartoncini QR"
+          }
+        },
+        "pacchetto-2": {
+          "type": "pacchetto",
+          "settings": {
+            "nome": "Completo",
+            "descrizione": "Tutto l'invito, più conferme e foto nel vostro Drive.",
+            "prezzo_manuale": "€ 229",
+            "evidenza": true,
+            "etichetta": "Il più scelto",
+            "bottone": "Scegli Completo",
+            "voci": "Tutto l'Essenziale\nConferme in un foglio Google tutto vostro\nPagina per le foto e i video degli ospiti\nCartoncini QR da stampare per i tavoli\nMusica a scelta\n3 giri di modifiche"
+          }
+        },
+        "pacchetto-3": {
+          "type": "pacchetto",
+          "settings": {
+            "nome": "Su misura",
+            "descrizione": "Per chi vuole un invito unico in ogni dettaglio.",
+            "prezzo_manuale": "€ 349",
+            "bottone": "Scegli Su misura",
+            "voci": "Tutto il Completo\nColori della busta e della ceralacca su misura\nSezioni extra (alloggi, navetta, storia di coppia…)\nVersione in inglese per gli ospiti stranieri\nModifiche illimitate fino alle nozze\nVideochiamata per attivare il Drive insieme"
+          }
+        }
+      },
+      "block_order": [
+        "pacchetto-1",
+        "pacchetto-2",
+        "pacchetto-3"
+      ]
+    },
+    "domande": {
+      "type": "faq",
+      "settings": {
+        "ancora": "domande",
+        "sfondo": "",
+        "occhiello": "Domande frequenti",
+        "titolo": "Tutto quello che vi state chiedendo"
+      },
+      "blocks": {
+        "domanda-1": {
+          "type": "domanda",
+          "settings": {
+            "domanda": "Quanto tempo ci vuole?",
+            "risposta": "<p>Riceverete la prima bozza entro 5 giorni lavorativi da quando ci mandate il modulo con i vostri dati. Le modifiche di solito si chiudono in uno o due giorni.</p>"
+          }
+        },
+        "domanda-2": {
+          "type": "domanda",
+          "settings": {
+            "domanda": "Come lo mandiamo agli ospiti?",
+            "risposta": "<p>È un link: lo incollate su WhatsApp, in un'email o in un SMS. Si apre su qualsiasi telefono e computer, senza installare nulla.</p>"
+          }
+        },
+        "domanda-3": {
+          "type": "domanda",
+          "settings": {
+            "domanda": "Dove finiscono conferme e foto?",
+            "risposta": "<p>Nel vostro Google Drive. Vi guidiamo passo passo (anche in videochiamata) a collegare il vostro account: conferme e foto non passano dai nostri server e noi non possiamo vederle.</p>"
+          }
+        },
+        "domanda-4": {
+          "type": "domanda",
+          "settings": {
+            "domanda": "Possiamo cambiare qualcosa dopo l'invio?",
+            "risposta": "<p>Sì: l'invito è online, quindi un orario o un dettaglio si possono correggere anche dopo averlo mandato, e il link resta lo stesso.</p>"
+          }
+        },
+        "domanda-5": {
+          "type": "domanda",
+          "settings": {
+            "domanda": "Per quanto resta online?",
+            "risposta": "<p>Fino a tre mesi dopo le nozze, così gli ospiti possono caricare le foto anche nei giorni successivi.</p>"
+          }
+        },
+        "domanda-6": {
+          "type": "domanda",
+          "settings": {
+            "domanda": "Serve anche la partecipazione di carta?",
+            "risposta": "<p>No, ma se volete per i nonni possiamo prepararvi un PDF da stampare con lo stesso stile e un QR che apre l'invito.</p>"
+          }
+        },
+        "domanda-7": {
+          "type": "domanda",
+          "settings": {
+            "domanda": "Come pago? Ricevo la fattura?",
+            "risposta": "<p>Pagate online in modo sicuro con carta, PayPal, Apple Pay o Google Pay. Se vi serve la fattura, indicatelo nelle note dell'ordine.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "domanda-1",
+        "domanda-2",
+        "domanda-3",
+        "domanda-4",
+        "domanda-5",
+        "domanda-6",
+        "domanda-7"
+      ]
+    },
+    "finale": {
+      "type": "banner-finale",
+      "settings": {
+        "sfondo": "tinta",
+        "occhiello": "Il vostro invito",
+        "titolo": "Il primo ricordo del vostro matrimonio\narriva in una busta",
+        "bottone_1": "Scegli il pacchetto",
+        "bottone_2": "Riguarda la demo"
+      }
+    }
+  },
+  "order": [
+    "apertura",
+    "demo",
+    "caratteristiche",
+    "come_funziona",
+    "pacchetti",
+    "domande",
+    "finale"
+  ]
+}

@@ -1,0 +1,23 @@
+{%- assign s = section.settings -%}
+<section class="sezione {{ s.sfondo }}">
+  <div class="contenitore stretto {% if s.centrato %}centro{% endif %}">
+    {%- if s.occhiello != blank -%}<div class="occhiello appare">{{ s.occhiello }}</div>{%- endif -%}
+    {%- if s.titolo != blank -%}<h2 class="titolo appare">{{ s.titolo }}</h2>{%- endif -%}
+    <div class="rte appare">{{ s.testo }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testo",
+  "tag": "div",
+  "settings": [
+    { "type": "select", "id": "sfondo", "label": "Sfondo", "default": "", "options": [ { "value": "", "label": "Avorio" }, { "value": "tinta", "label": "Avorio sfumato" }, { "value": "scura", "label": "Salvia" } ] },
+    { "type": "checkbox", "id": "centrato", "label": "Centrato", "default": true },
+    { "type": "text", "id": "occhiello", "label": "Occhiello" },
+    { "type": "text", "id": "titolo", "label": "Titolo", "default": "Un titolo" },
+    { "type": "richtext", "id": "testo", "label": "Testo", "default": "<p>Racconta qualcosa del tuo brand.</p>" }
+  ],
+  "presets": [ { "name": "Testo" } ]
+}
+{% endschema %}

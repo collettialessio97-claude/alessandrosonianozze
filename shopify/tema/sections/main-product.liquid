@@ -1,0 +1,118 @@
+{%- liquid
+  assign s = section.settings
+  assign v = product.selected_or_first_available_variant
+  assign img = v.featured_media | default: product.featured_media
+-%}
+<section class="sezione">
+  <div class="contenitore prodotto">
+    <div class="galleria" data-galleria>
+      {%- if img -%}
+        {{ img.preview_image | image_url: width: 1200 | image_tag: data-galleria-grande: '', sizes: '(min-width: 861px) 55vw, 100vw', widths: '600,900,1200', loading: 'eager', alt: img.alt | default: product.title }}
+        {%- if product.media.size > 1 -%}
+          <div class="galleria-miniature">
+            {%- for m in product.media -%}
+              {%- if m.media_type != 'image' -%}{%- continue -%}{%- endif -%}
+              <button type="button" data-galleria-mini aria-current="{% if m.id == img.id %}true{% else %}false{% endif %}"
+                data-src="{{ m | image_url: width: 1200 }}" data-alt="{{ m.alt | escape }}" aria-label="Immagine {{ forloop.index }}">
+                {{ m | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div class="galleria-vuota">{% render 'ceralacca', i1: settings.iniziale_1, i2: settings.iniziale_2, id: 'prodotto' %}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="prodotto-info">
+      {%- if s.occhiello != blank -%}<div class="occhiello">{{ s.occhiello }}</div>{%- endif -%}
+      <h1 class="titolo">{{ product.title }}</h1>
+      {% render 'prezzo', prodotto: product, variante: v %}
+
+      {%- form 'product', product, id: 'form-prodotto', novalidate: false -%}
+        {%- unless product.has_only_default_variant -%}
+          <div class="campo" style="margin-bottom:1rem">
+            <label for="variante">{{ product.options.first }}</label>
+            <select id="variante" name="id" data-varianti="varianti-{{ section.id }}">
+              {%- for variant in product.variants -%}
+                <option value="{{ variant.id }}"{% if variant == v %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title }} – {{ variant.price | money_without_trailing_zeros }}</option>
+              {%- endfor -%}
+            </select>
+          </div>
+          <script type="application/json" id="varianti-{{ section.id }}">
+            [{%- for variant in product.variants -%}{"id":{{ variant.id }},"prezzo":{{ variant.price | money_without_trailing_zeros | json }},"disponibile":{{ variant.available }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
+          </script>
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ v.id }}">
+        {%- endunless -%}
+        <input type="hidden" name="quantity" value="1">
+
+        {%- if s.chiedi_dati -%}
+          <div class="blocco-dati">
+            <div class="campo">
+              <label for="p-sposi">Nomi degli sposi</label>
+              <input type="text" id="p-sposi" name="properties[Sposi]" placeholder="Es. Giulia e Marco" required autocomplete="off" maxlength="80">
+            </div>
+            <div class="campo">
+              <label for="p-data">Data delle nozze</label>
+              <input type="date" id="p-data" name="properties[Data delle nozze]" required>
+            </div>
+            <p>{{ s.nota_dati }}</p>
+          </div>
+        {%- endif -%}
+
+        {%- if s.acquisto_diretto -%}<input type="hidden" name="return_to" value="/checkout">{%- endif -%}
+        <button type="submit" name="add" class="bottone pieno" data-testo="{{ s.testo_bottone | escape }}"{% unless v.available %} disabled{% endunless %}>
+          {%- if v.available -%}{{ s.testo_bottone }}{%- else -%}Non disponibile{%- endif -%}
+        </button>
+      {%- endform -%}
+
+      {%- if s.link_demo != blank -%}
+        <p style="margin-top:1.2rem;text-align:center"><a class="link" href="{{ s.link_demo }}" target="_blank" rel="noopener">Guarda l'invito demo ↗</a></p>
+      {%- endif -%}
+
+      <div class="rte">{{ product.description }}</div>
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="rassicurazioni">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>{% render 'icona', nome: block.settings.icona %}<span>{{ block.settings.testo }}</span></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org", "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | truncate: 300 | json }},
+  {%- if product.featured_image %}"image": {{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},{% endif %}
+  "offers": { "@type": "Offer", "price": {{ v.price | divided_by: 100.0 | json }}, "priceCurrency": {{ cart.currency.iso_code | json }},
+    "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}", "url": {{ shop.url | append: product.url | json }} }
+}
+</script>
+
+{% schema %}
+{
+  "name": "Prodotto",
+  "settings": [
+    { "type": "text", "id": "occhiello", "label": "Occhiello", "default": "Invito di nozze digitale" },
+    { "type": "checkbox", "id": "chiedi_dati", "label": "Chiedi nomi e data prima dell'acquisto", "default": true, "info": "Compaiono nell'ordine: così riconosci subito la coppia." },
+    { "type": "text", "id": "nota_dati", "label": "Nota sotto i campi", "default": "Tutto il resto (luogo, programma, colori…) ce lo direte dopo l'acquisto, con calma, in un breve modulo." },
+    { "type": "checkbox", "id": "acquisto_diretto", "label": "Vai subito al pagamento (salta il carrello)", "default": true },
+    { "type": "text", "id": "testo_bottone", "label": "Testo del bottone", "default": "Acquista" },
+    { "type": "url", "id": "link_demo", "label": "Link all'invito demo" }
+  ],
+  "blocks": [
+    { "type": "rassicurazione", "name": "Rassicurazione", "settings": [
+      { "type": "select", "id": "icona", "label": "Icona", "default": "cuore", "options": [
+        { "value": "clessidra", "label": "Clessidra" }, { "value": "pennello", "label": "Pennello" }, { "value": "lucchetto", "label": "Lucchetto" },
+        { "value": "drive", "label": "Drive" }, { "value": "telefono", "label": "Telefono" }, { "value": "cuore", "label": "Cuore" }, { "value": "conferma", "label": "Conferma" } ] },
+      { "type": "text", "id": "testo", "label": "Testo" }
+    ] }
+  ]
+}
+{% endschema %}

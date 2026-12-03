@@ -1,0 +1,18 @@
+<section class="sezione">
+  <div class="contenitore">
+    <div class="intestazione-sezione centro">
+      <div class="occhiello">{{ shop.name }}</div>
+      <h1 class="titolo">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}<div class="sottotitolo rte">{{ collection.description }}</div>{%- endif -%}
+    </div>
+    {%- paginate collection.products by 24 -%}
+      <div class="griglia-prodotti">
+        {%- for prodotto in collection.products -%}{% render 'scheda-prodotto', prodotto: prodotto %}{%- else -%}<p>Nessun prodotto, per ora.</p>{%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}<nav class="paginazione">{{ paginate | default_pagination: previous: '←', next: '→' }}</nav>{%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Collezione", "settings": [] }
+{% endschema %}

@@ -1,0 +1,162 @@
+{%- comment -%}
+  Questionario post-acquisto. Usa il modulo contatti di Shopify: le risposte arrivano
+  per email all'indirizzo del negozio, insieme a un config.js già pronto da incollare
+  nella cartella dell'invito (campo "Config invito" in fondo all'email).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="sezione">
+  <div class="contenitore stretto">
+    <div class="intestazione-sezione centro">
+      <div class="occhiello">{{ s.occhiello }}</div>
+      <h1 class="titolo">{{ page.title }}</h1>
+      <div class="linea-rametto">{% render 'rametto' %}</div>
+      <div class="sottotitolo rte">{{ page.content }}</div>
+    </div>
+
+    {%- form 'contact', id: 'questionario', class: 'questionario', data-questionario: '' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="messaggio" data-inviato>
+          <p class="serif" style="font-size:1.5rem;font-style:italic">Grazie, abbiamo tutto!</p>
+          <p>{{ s.grazie }}</p>
+        </div>
+      {%- else -%}
+        {%- if form.errors -%}<div class="messaggio errore">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="avanzamento" aria-hidden="true"><i data-avanzamento></i></div>
+        <p class="aiuto" style="margin-bottom:.4rem">{{ s.nota_salvataggio }}</p>
+
+        <fieldset>
+          <legend><small>1 · L'ordine</small>Chi siete</legend>
+          <div class="due">
+            <div class="campo"><label for="q-ordine">Numero d'ordine</label><input type="text" id="q-ordine" name="contact[Numero ordine]" placeholder="#1001" required data-q="ordine"></div>
+            <div class="campo"><label for="q-nome">Chi compila</label><input type="text" id="q-nome" name="contact[Nome]" required autocomplete="name"></div>
+          </div>
+          <div class="due">
+            <div class="campo"><label for="q-email">Email</label><input type="email" id="q-email" name="contact[email]" required autocomplete="email"></div>
+            <div class="campo"><label for="q-tel">Telefono / WhatsApp</label><input type="tel" id="q-tel" name="contact[Telefono]" autocomplete="tel"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><small>2 · Gli sposi</small>I vostri nomi</legend>
+          <p class="aiuto">Scriveteli come volete che compaiano sull'invito.</p>
+          <div class="due">
+            <div class="campo"><label for="q-s1">Primo nome</label><input type="text" id="q-s1" name="contact[Sposo/a 1]" required data-q="s1"></div>
+            <div class="campo"><label for="q-s2">Secondo nome</label><input type="text" id="q-s2" name="contact[Sposo/a 2]" required data-q="s2"></div>
+          </div>
+          <div class="due">
+            <div class="campo"><label for="q-i1">Iniziale sulla ceralacca</label><input type="text" id="q-i1" name="contact[Iniziale 1]" maxlength="2" data-q="i1"></div>
+            <div class="campo"><label for="q-i2">Seconda iniziale</label><input type="text" id="q-i2" name="contact[Iniziale 2]" maxlength="2" data-q="i2"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><small>3 · Il giorno</small>Data e luogo</legend>
+          <div class="due">
+            <div class="campo"><label for="q-data">Data</label><input type="date" id="q-data" name="contact[Data]" required data-q="data"></div>
+            <div class="campo"><label for="q-ora">Ora della cerimonia</label><input type="time" id="q-ora" name="contact[Ora cerimonia]" data-q="ora"><small>Se non la sapete ancora lasciate vuoto.</small></div>
+          </div>
+          <div class="campo"><label for="q-luogo">Nome della location</label><input type="text" id="q-luogo" name="contact[Location]" required placeholder="Es. Villa delle Rose" data-q="luogo"></div>
+          <div class="due">
+            <div class="campo"><label for="q-indirizzo">Indirizzo</label><input type="text" id="q-indirizzo" name="contact[Indirizzo]" placeholder="Via, numero, comune (provincia)" data-q="indirizzo"></div>
+            <div class="campo"><label for="q-zona">Comune o zona</label><input type="text" id="q-zona" name="contact[Zona]" required placeholder="Es. Serralunga d'Alba" data-q="zona"></div>
+          </div>
+          <div class="campo"><label for="q-descr">Due righe sul luogo (facoltativo)</label><textarea id="q-descr" name="contact[Descrizione luogo]" rows="3" placeholder="Lasciate vuoto e la scriviamo noi" data-q="descrizione"></textarea></div>
+          <div class="campo">
+            <span class="etichetta-campo">Foto della location</span>
+            <div class="scelte">
+              <label><input type="radio" name="contact[Foto location]" value="La mandiamo noi" checked data-q="foto"><span>Ve la mandiamo noi</span></label>
+              <label><input type="radio" name="contact[Foto location]" value="Illustrazione" data-q="foto"><span>Usate l'illustrazione</span></label>
+            </div>
+            <small>Rispondete all'email di conferma allegando la foto (orizzontale, meglio se vostra o con il permesso del fotografo).</small>
+          </div>
+          <div class="campo"><label for="q-luogo2">Cerimonia e ricevimento in due luoghi diversi? Scrivete qui il secondo</label><input type="text" id="q-luogo2" name="contact[Secondo luogo]" placeholder="Nome e indirizzo" data-q="luogo2"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><small>4 · Le parole</small>I testi dell'invito</legend>
+          <p class="aiuto">Tutto facoltativo: se lasciate vuoto, vi proponiamo noi i testi nella bozza.</p>
+          <div class="campo"><label for="q-cit1">Frase di apertura</label><textarea id="q-cit1" name="contact[Frase di apertura]" rows="2" placeholder="Tra i filari e la luce d'estate abbiamo scelto il nostro per sempre" data-q="cit1"></textarea></div>
+          <div class="campo"><label for="q-testo">Testo dell'invito</label><textarea id="q-testo" name="contact[Testo invito]" rows="3" data-q="testo"></textarea></div>
+          <div class="campo"><label for="q-cit2">Frase di chiusura</label><textarea id="q-cit2" name="contact[Frase di chiusura]" rows="2" data-q="cit2"></textarea></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><small>5 · La giornata</small>Programma</legend>
+          <p class="aiuto">Lasciate vuoto l'orario dei momenti che seguono senza un'ora precisa: comparirà «A seguire».</p>
+          <div data-programma></div>
+          <button type="button" class="aggiungi" data-aggiungi-programma>+ Aggiungi un momento</button>
+          <input type="hidden" name="contact[Programma]" data-campo-programma>
+        </fieldset>
+
+        <fieldset>
+          <legend><small>6 · Gli ospiti</small>Dress code</legend>
+          <label class="spunta"><input type="checkbox" data-q="nodress" name="contact[Senza dress code]" value="Sì"> <span>Non vogliamo indicare un dress code</span></label>
+          <div class="condizionale" data-se-dress>
+            <div class="campo"><label for="q-dc-titolo">Titolo</label><input type="text" id="q-dc-titolo" name="contact[Dress code]" placeholder="Es. Eleganza naturale" data-q="dctitolo"></div>
+            <div class="campo"><label for="q-dc-testo">Indicazioni per gli ospiti</label><textarea id="q-dc-testo" name="contact[Dress code testo]" rows="2" data-q="dctesto"></textarea></div>
+            <span class="etichetta-campo">Palette di colori suggerita</span>
+            <div data-colori style="display:grid;gap:.6rem"></div>
+            <button type="button" class="aggiungi" data-aggiungi-colore>+ Aggiungi un colore</button>
+            <input type="hidden" name="contact[Colori]" data-campo-colori>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><small>7 · Le risposte</small>Conferme (RSVP)</legend>
+          <div class="due">
+            <div class="campo"><label for="q-rsvp">Rispondere entro il</label><input type="date" id="q-rsvp" name="contact[RSVP entro]" data-q="rsvp"></div>
+            <div class="campo"><label for="q-wa">Numero WhatsApp per le conferme</label><input type="tel" id="q-wa" name="contact[WhatsApp conferme]" placeholder="+39 333 1234567" data-q="wa"><small>Usato se le conferme non sono collegate al vostro Drive.</small></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><small>8 · Il regalo</small>Lista nozze</legend>
+          <div class="scelte">
+            <label><input type="radio" name="contact[Sezione regalo]" value="Sì" checked data-q="regalo"><span>Sì, con IBAN</span></label>
+            <label><input type="radio" name="contact[Sezione regalo]" value="No" data-q="regalo"><span>No, niente regalo</span></label>
+          </div>
+          <div class="condizionale" data-se-regalo>
+            <div class="due">
+              <div class="campo"><label for="q-iban">IBAN</label><input type="text" id="q-iban" name="contact[IBAN]" autocomplete="off" spellcheck="false" data-q="iban"></div>
+              <div class="campo"><label for="q-int">Intestatario</label><input type="text" id="q-int" name="contact[Intestatario]" data-q="intestatario"></div>
+            </div>
+            <div class="campo"><label for="q-causale">Causale</label><input type="text" id="q-causale" name="contact[Causale]" value="Regalo di nozze" data-q="causale"></div>
+            <div class="campo"><label for="q-regalo-testo">Due righe per gli ospiti (facoltativo)</label><textarea id="q-regalo-testo" name="contact[Testo regalo]" rows="2" placeholder="Il regalo più bello è avervi con noi…" data-q="regalotesto"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><small>9 · Il tocco finale</small>Musica e note</legend>
+          <div class="campo">
+            <span class="etichetta-campo">Musica all'apertura</span>
+            <div class="scelte">
+              <label><input type="radio" name="contact[Musica]" value="Sceglietela voi" checked data-q="musica"><span>Sceglietela voi</span></label>
+              <label><input type="radio" name="contact[Musica]" value="Abbiamo un brano" data-q="musica"><span>Abbiamo un brano</span></label>
+              <label><input type="radio" name="contact[Musica]" value="Niente musica" data-q="musica"><span>Niente musica</span></label>
+            </div>
+          </div>
+          <div class="campo condizionale" data-se-brano hidden><label for="q-brano">Titolo e artista (o link)</label><input type="text" id="q-brano" name="contact[Brano]" data-q="brano"><small>{{ s.nota_musica }}</small></div>
+          <div class="campo"><label for="q-note">Altro che dovremmo sapere</label><textarea id="q-note" name="contact[Note]" rows="3" placeholder="Sezioni in più, alloggi, navetta, versione in inglese…" data-q="note"></textarea></div>
+          <label class="spunta"><input type="checkbox" required name="contact[Privacy]" value="Accettata"> <span>Ho letto l'<a href="{{ shop.privacy_policy.url | default: '#' }}" target="_blank">informativa sulla privacy</a> e acconsento all'uso di questi dati per preparare l'invito.</span></label>
+        </fieldset>
+
+        <textarea name="contact[Config invito]" data-config hidden aria-hidden="true" tabindex="-1"></textarea>
+        <button class="bottone pieno" type="submit">Invia i dati dell'invito</button>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+<script src="{{ 'questionario.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Dati della coppia",
+  "settings": [
+    { "type": "text", "id": "occhiello", "label": "Occhiello", "default": "Dopo l'acquisto" },
+    { "type": "text", "id": "nota_salvataggio", "label": "Nota in alto", "default": "Le risposte restano salvate su questo dispositivo: potete chiudere la pagina e finire più tardi." },
+    { "type": "textarea", "id": "grazie", "label": "Messaggio dopo l'invio", "default": "Abbiamo ricevuto i vostri dati. Entro 5 giorni lavorativi vi mandiamo il link alla bozza del vostro invito. Se avete scelto di mandarci la foto della location, rispondete pure all'email di conferma dell'ordine allegandola." },
+    { "type": "text", "id": "nota_musica", "label": "Nota sulla musica", "default": "Per i brani commerciali serve una licenza d'uso: se non è possibile, vi proponiamo noi un brano simile libero da diritti." }
+  ]
+}
+{% endschema %}

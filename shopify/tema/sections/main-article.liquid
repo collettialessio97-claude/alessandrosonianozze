@@ -1,0 +1,15 @@
+<article class="sezione">
+  <div class="contenitore stretto">
+    <div class="intestazione-sezione centro">
+      <div class="occhiello">{{ article.published_at | date: '%d/%m/%Y' }}</div>
+      <h1 class="titolo">{{ article.title }}</h1>
+      <div class="linea-rametto">{% render 'rametto' %}</div>
+    </div>
+    {%- if article.image -%}{{ article.image | image_url: width: 1400 | image_tag: alt: article.title, style: 'margin-bottom:2rem' }}{%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+    <p style="margin-top:2rem"><a class="link" href="{{ blog.url }}">← Torna al diario</a></p>
+  </div>
+</article>
+{% schema %}
+{ "name": "Articolo", "settings": [] }
+{% endschema %}

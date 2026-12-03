@@ -1,0 +1,84 @@
+{%- assign s = section.settings -%}
+<section class="sezione {{ s.sfondo }}" id="{{ s.ancora | default: section.id }}">
+  <div class="contenitore">
+    <div class="intestazione-sezione centro">
+      <div class="occhiello appare">{{ s.occhiello }}</div>
+      <h2 class="titolo appare">{{ s.titolo }}</h2>
+      {%- if s.testo != blank -%}<div class="sottotitolo rte appare">{{ s.testo }}</div>{%- endif -%}
+    </div>
+    <div class="pacchetti">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign p = b.prodotto
+          assign nome = b.nome | default: p.title
+          assign link = b.link | default: p.url | default: routes.all_products_collection_url
+          assign voci = b.voci | newline_to_br | split: '<br />'
+        -%}
+        <article class="pacchetto appare{% if b.evidenza %} evidenza{% endif %}" {{ block.shopify_attributes }}>
+          {%- if b.etichetta != blank -%}<span class="etichetta">{{ b.etichetta }}</span>{%- endif -%}
+          <h3>{{ nome }}</h3>
+          {%- if b.descrizione != blank -%}<p class="descrizione">{{ b.descrizione }}</p>{%- endif -%}
+          {%- if p != blank -%}
+            {% render 'prezzo', prodotto: p %}
+          {%- else -%}
+            <span class="prezzo">{{ b.prezzo_manuale }}</span>
+          {%- endif -%}
+          <span class="prezzo-nota">{{ b.nota_prezzo }}</span>
+          <ul>
+            {%- for voce in voci -%}
+              {%- assign v = voce | strip -%}
+              {%- if v == blank -%}{%- continue -%}{%- endif -%}
+              {%- assign primo = v | slice: 0 -%}
+              {%- if primo == '-' -%}
+                <li class="no">{{ v | remove_first: '-' | strip }}</li>
+              {%- else -%}
+                <li>{{ v }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          <a class="bottone pieno{% unless b.evidenza %} chiaro{% endunless %}" href="{{ link }}">{{ b.bottone | default: 'Scegli' }}</a>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if s.nota != blank -%}<div class="centro rte appare" style="margin-top:2.4rem;color:var(--testo);font-size:.92rem">{{ s.nota }}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pacchetti e prezzi",
+  "tag": "div",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "ancora", "label": "Ancora (per i link #)", "default": "pacchetti" },
+    { "type": "select", "id": "sfondo", "label": "Sfondo", "default": "tinta", "options": [ { "value": "", "label": "Avorio" }, { "value": "tinta", "label": "Avorio sfumato" } ] },
+    { "type": "text", "id": "occhiello", "label": "Occhiello", "default": "Pacchetti e prezzi" },
+    { "type": "text", "id": "titolo", "label": "Titolo", "default": "Un prezzo chiaro, una volta sola" },
+    { "type": "richtext", "id": "testo", "label": "Testo", "default": "<p>Nessun abbonamento: l'invito resta online fino a tre mesi dopo le nozze.</p>" },
+    { "type": "richtext", "id": "nota", "label": "Nota sotto i pacchetti", "default": "<p>Prezzi IVA inclusa. Vi serve qualcosa di diverso? <a href=\"/pages/contatti\">Scriveteci</a>.</p>" }
+  ],
+  "blocks": [
+    { "type": "pacchetto", "name": "Pacchetto", "settings": [
+      { "type": "product", "id": "prodotto", "label": "Prodotto", "info": "Prezzo e link arrivano dal prodotto. Senza prodotto si usano i campi sotto." },
+      { "type": "text", "id": "nome", "label": "Nome (vuoto = nome del prodotto)" },
+      { "type": "text", "id": "descrizione", "label": "Descrizione breve" },
+      { "type": "text", "id": "prezzo_manuale", "label": "Prezzo mostrato se manca il prodotto", "default": "€ 0" },
+      { "type": "text", "id": "nota_prezzo", "label": "Nota sotto il prezzo", "default": "pagamento unico" },
+      { "type": "textarea", "id": "voci", "label": "Cosa include (una voce per riga)", "info": "Inizia una riga con - per mostrarla come non inclusa." },
+      { "type": "checkbox", "id": "evidenza", "label": "In evidenza", "default": false },
+      { "type": "text", "id": "etichetta", "label": "Etichetta (es. Il più scelto)" },
+      { "type": "text", "id": "bottone", "label": "Testo del bottone", "default": "Scegli" },
+      { "type": "url", "id": "link", "label": "Link alternativo (vuoto = pagina del prodotto)" }
+    ] }
+  ],
+  "presets": [ { "name": "Pacchetti e prezzi", "blocks": [
+    { "type": "pacchetto", "settings": { "nome": "Essenziale", "descrizione": "L'invito animato, pronto da condividere.", "prezzo_manuale": "€ 149", "bottone": "Scegli Essenziale",
+      "voci": "Busta animata con ceralacca e iniziali\nConto alla rovescia, luogo con mappa, programma\nDress code con palette di colori\nConferme via WhatsApp\nLista nozze con IBAN\n1 giro di modifiche\n-Conferme nel vostro Google Drive\n-Pagina foto con cartoncini QR" } },
+    { "type": "pacchetto", "settings": { "nome": "Completo", "descrizione": "Tutto l'invito, più conferme e foto nel vostro Drive.", "prezzo_manuale": "€ 229", "evidenza": true, "etichetta": "Il più scelto", "bottone": "Scegli Completo",
+      "voci": "Tutto l'Essenziale\nConferme in un foglio Google tutto vostro\nPagina per le foto e i video degli ospiti\nCartoncini QR da stampare per i tavoli\nMusica a scelta\n3 giri di modifiche" } },
+    { "type": "pacchetto", "settings": { "nome": "Su misura", "descrizione": "Per chi vuole un invito unico in ogni dettaglio.", "prezzo_manuale": "€ 349", "bottone": "Scegli Su misura",
+      "voci": "Tutto il Completo\nColori della busta e della ceralacca su misura\nSezioni extra (alloggi, navetta, storia di coppia…)\nVersione in inglese per gli ospiti stranieri\nModifiche illimitate fino alle nozze\nVideochiamata per attivare il Drive insieme" } }
+  ] } ]
+}
+{% endschema %}

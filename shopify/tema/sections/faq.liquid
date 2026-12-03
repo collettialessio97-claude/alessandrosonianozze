@@ -1,0 +1,50 @@
+{%- assign s = section.settings -%}
+<section class="sezione {{ s.sfondo }}" id="{{ s.ancora | default: section.id }}">
+  <div class="contenitore">
+    <div class="intestazione-sezione centro">
+      <div class="occhiello appare">{{ s.occhiello }}</div>
+      <h2 class="titolo appare">{{ s.titolo }}</h2>
+    </div>
+    <div class="faq appare">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.domanda }}</summary>
+          <div class="rte">{{ block.settings.risposta }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- if section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for block in section.blocks -%}{"@type":"Question","name":{{ block.settings.domanda | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.risposta | strip_html | json }}}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Domande frequenti",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "ancora", "label": "Ancora (per i link #)", "default": "domande" },
+    { "type": "select", "id": "sfondo", "label": "Sfondo", "default": "", "options": [ { "value": "", "label": "Avorio" }, { "value": "tinta", "label": "Avorio sfumato" } ] },
+    { "type": "text", "id": "occhiello", "label": "Occhiello", "default": "Domande frequenti" },
+    { "type": "text", "id": "titolo", "label": "Titolo", "default": "Tutto quello che vi state chiedendo" }
+  ],
+  "blocks": [
+    { "type": "domanda", "name": "Domanda", "settings": [
+      { "type": "text", "id": "domanda", "label": "Domanda" },
+      { "type": "richtext", "id": "risposta", "label": "Risposta" }
+    ] }
+  ],
+  "presets": [ { "name": "Domande frequenti", "blocks": [
+    { "type": "domanda", "settings": { "domanda": "Quanto tempo ci vuole?", "risposta": "<p>Riceverete la prima bozza entro 5 giorni lavorativi da quando ci mandate il modulo con i vostri dati. Le modifiche di solito si chiudono in uno o due giorni.</p>" } },
+    { "type": "domanda", "settings": { "domanda": "Come lo mandiamo agli ospiti?", "risposta": "<p>È un link: lo incollate su WhatsApp, in un'email o in un SMS. Si apre su qualsiasi telefono e computer, senza installare nulla.</p>" } },
+    { "type": "domanda", "settings": { "domanda": "Dove finiscono conferme e foto?", "risposta": "<p>Nel vostro Google Drive. Vi guidiamo passo passo (anche in videochiamata) a collegare il vostro account: conferme e foto non passano dai nostri server e noi non possiamo vederle.</p>" } },
+    { "type": "domanda", "settings": { "domanda": "Possiamo cambiare qualcosa dopo l'invio?", "risposta": "<p>Sì: l'invito è online, quindi un orario o un dettaglio si possono correggere anche dopo averlo mandato, e il link resta lo stesso.</p>" } },
+    { "type": "domanda", "settings": { "domanda": "Per quanto resta online?", "risposta": "<p>Fino a tre mesi dopo le nozze, così gli ospiti possono caricare le foto anche nei giorni successivi.</p>" } },
+    { "type": "domanda", "settings": { "domanda": "Serve anche la partecipazione di carta?", "risposta": "<p>No, ma se volete per i nonni possiamo prepararvi un PDF da stampare con lo stesso stile e un QR che apre l'invito.</p>" } },
+    { "type": "domanda", "settings": { "domanda": "Come pago? Ricevo la fattura?", "risposta": "<p>Pagate online in modo sicuro con carta, PayPal, Apple Pay o Google Pay. Se vi serve la fattura, indicatelo nelle note dell'ordine.</p>" } }
+  ] } ]
+}
+{% endschema %}

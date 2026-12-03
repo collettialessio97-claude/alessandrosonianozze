@@ -1,0 +1,11 @@
+<a class="scheda appare" href="{{ prodotto.url }}">
+  <div class="immagine">
+    {%- if prodotto.featured_image -%}
+      {{ prodotto.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: prodotto.title, widths: '350,700', sizes: '(min-width: 861px) 33vw, 100vw' }}
+    {%- else -%}
+      {% render 'ceralacca', i1: settings.iniziale_1, i2: settings.iniziale_2, id: prodotto.id %}
+    {%- endif -%}
+  </div>
+  <h3>{{ prodotto.title }}</h3>
+  <div class="prezzo">{% if prodotto.price_varies %}da {% endif %}{{ prodotto.price_min | money_without_trailing_zeros }}</div>
+</a>

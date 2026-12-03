@@ -1,0 +1,51 @@
+{%- if section.settings.avviso != blank -%}
+  <div class="avviso-barra">
+    {%- if section.settings.avviso_link != blank -%}<a href="{{ section.settings.avviso_link }}">{{ section.settings.avviso }}</a>{%- else -%}{{ section.settings.avviso }}{%- endif -%}
+  </div>
+{%- endif -%}
+<header class="testata">
+  <div class="contenitore">
+    <a class="marchio" href="{{ routes.root_url }}" aria-label="{{ shop.name }} – home">
+      {%- if settings.logo -%}
+        {{ settings.logo | image_url: width: 300 | image_tag: alt: shop.name, height: 46, loading: 'eager' }}
+      {%- else -%}
+        {%- if settings.iniziale_1 != blank -%}{% render 'ceralacca', i1: settings.iniziale_1, i2: settings.iniziale_2, id: 'testata' %}{%- endif -%}
+        <span>{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+    <nav class="navigazione" id="navigazione" aria-label="Principale">
+      <ul class="menu">
+        {%- for link in section.settings.menu.links -%}
+          <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+      {%- if section.settings.bottone_testo != blank -%}
+        <a class="bottone" href="{{ section.settings.bottone_link | default: '#pacchetti' }}">{{ section.settings.bottone_testo }}</a>
+      {%- endif -%}
+    </nav>
+    <div class="azioni-testata">
+      {%- if section.settings.bottone_testo != blank -%}
+        <a class="bottone" href="{{ section.settings.bottone_link | default: '#pacchetti' }}">{{ section.settings.bottone_testo }}</a>
+      {%- endif -%}
+      <a class="carrello-link" href="{{ routes.cart_url }}" aria-label="Carrello ({{ cart.item_count }})">
+        {% render 'icona', nome: 'carrello' %}
+        {%- if cart.item_count > 0 %}<span class="conteggio">{{ cart.item_count }}</span>{% endif -%}
+      </a>
+      <button class="apri-menu" aria-controls="navigazione" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Intestazione",
+  "class": "sezione-testata",
+  "settings": [
+    { "type": "text", "id": "avviso", "label": "Barra avvisi (vuoto = nascosta)", "default": "Bozza del tuo invito entro 5 giorni lavorativi" },
+    { "type": "url", "id": "avviso_link", "label": "Link barra avvisi" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "text", "id": "bottone_testo", "label": "Bottone in alto", "default": "Scegli il tuo invito" },
+    { "type": "url", "id": "bottone_link", "label": "Link del bottone (vuoto = sezione pacchetti)" }
+  ]
+}
+{% endschema %}

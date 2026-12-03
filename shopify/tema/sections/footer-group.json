@@ -1,0 +1,6 @@
+{
+  "type": "footer",
+  "name": "Piè di pagina",
+  "sections": { "footer": { "type": "footer", "blocks": { "info": { "type": "menu", "settings": { "titolo": "Informazioni", "menu": "footer" } } }, "block_order": ["info"], "settings": {} } },
+  "order": ["footer"]
+}

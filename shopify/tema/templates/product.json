@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "r1": {
+          "type": "rassicurazione",
+          "settings": {
+            "icona": "clessidra",
+            "testo": "Bozza entro 5 giorni lavorativi dal modulo"
+          }
+        },
+        "r2": {
+          "type": "rassicurazione",
+          "settings": {
+            "icona": "pennello",
+            "testo": "Modifiche incluse fino a quando è perfetto"
+          }
+        },
+        "r3": {
+          "type": "rassicurazione",
+          "settings": {
+            "icona": "lucchetto",
+            "testo": "Pagamento sicuro · conferme e foto restano nel vostro Drive"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

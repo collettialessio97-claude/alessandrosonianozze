@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-dati-coppia",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

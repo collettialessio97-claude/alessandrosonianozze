@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buono regalo · {{ shop.name }}</title>
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  <style>:root{--carta:{{ settings.colore_carta }};--salvia:{{ settings.colore_salvia }};--oro:{{ settings.colore_oro }};--inchiostro:{{ settings.colore_inchiostro }}}</style>
+  <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+  {{ content_for_header }}
+</head>
+<body>
+  <main class="sezione">
+    <div class="contenitore stretto centro">
+      <div class="occhiello">{{ shop.name }}</div>
+      <h1 class="titolo">Un buono regalo per voi</h1>
+      <p class="serif" style="font-size:3rem">{{ gift_card.balance | money_without_trailing_zeros }}</p>
+      {%- if gift_card.expired or gift_card.enabled == false -%}<p class="messaggio errore">Questo buono non è più valido.</p>{%- endif -%}
+      <p style="margin:1.4rem 0">Codice: <strong id="codice" style="letter-spacing:.15em">{{ gift_card.code | format_code }}</strong></p>
+      <div id="QrCode" data-identifier="{{ gift_card.qr_identifier }}" style="display:inline-block;margin:1rem auto"></div>
+      <div class="bottoni"><a class="bottone" href="{{ shop.url }}" target="_blank">Scegliete il vostro invito</a>
+        {%- if gift_card.pass_url -%}<a class="bottone chiaro" href="{{ gift_card.pass_url }}">Aggiungi a Wallet</a>{%- endif -%}</div>
+    </div>
+  </main>
+  <script>addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("QrCode");if(window.QRCode)new QRCode(e,{text:e.dataset.identifier,width:140,height:140})})</script>
+</body>
+</html>

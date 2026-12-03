@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF8F1">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+  {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">{% endif %}
+  {% render 'meta-social' %}
+  {{ 'cormorant-corsivo.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {{ 'jost.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  <style>
+    @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400 500;font-display:swap;src:url({{ 'cormorant.woff2' | asset_url }}) format("woff2")}
+    @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400 500;font-display:swap;src:url({{ 'cormorant-corsivo.woff2' | asset_url }}) format("woff2")}
+    @font-face{font-family:"Jost";font-style:normal;font-weight:300 500;font-display:swap;src:url({{ 'jost.woff2' | asset_url }}) format("woff2")}
+    :root{
+      --carta:{{ settings.colore_carta }};--salvia:{{ settings.colore_salvia }};--oro:{{ settings.colore_oro }};--inchiostro:{{ settings.colore_inchiostro }};
+    }
+  </style>
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body class="modello-{{ template.name }}{% if template.suffix %} modello-{{ template.suffix }}{% endif %}">
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  {% sections 'header-group' %}
+  <main id="contenuto" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+  {% sections 'footer-group' %}
+  <script src="{{ 'tema.js' | asset_url }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{%- comment -%} Prezzo di un prodotto (o variante). Parametri: prodotto, variante {%- endcomment -%}
+{%- liquid
+  assign v = variante | default: prodotto.selected_or_first_available_variant
+-%}
+<span class="prezzo">
+  {%- if v.compare_at_price > v.price -%}
+    <s class="prezzo-barrato">{{ v.compare_at_price | money_without_trailing_zeros }}</s>
+  {%- endif -%}
+  <span data-prezzo>{{ v.price | money_without_trailing_zeros }}</span>
+</span>

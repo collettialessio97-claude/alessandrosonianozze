@@ -1,0 +1,59 @@
+{%- liquid
+  assign s = section.settings
+  assign i1 = s.iniziale_1 | default: settings.iniziale_1 | default: 'G'
+  assign i2 = s.iniziale_2 | default: settings.iniziale_2 | default: 'M'
+-%}
+<section class="hero" id="inizio">
+  <div class="contenitore">
+    <div>
+      {%- if s.occhiello != blank -%}<div class="occhiello appare">{{ s.occhiello }}</div>{%- endif -%}
+      <h1 class="titolo-grande appare">{{ s.titolo }}</h1>
+      {%- if s.testo != blank -%}<div class="sottotitolo appare">{{ s.testo }}</div>{%- endif -%}
+      <div class="bottoni appare">
+        {%- if s.bottone_1 != blank -%}<a class="bottone" href="{{ s.link_1 | default: '#demo' }}">{{ s.bottone_1 }}</a>{%- endif -%}
+        {%- if s.bottone_2 != blank -%}<a class="bottone chiaro" href="{{ s.link_2 | default: '#pacchetti' }}">{{ s.bottone_2 }}</a>{%- endif -%}
+      </div>
+      {%- if s.nota != blank -%}<p class="nota appare">{{ s.nota }}</p>{%- endif -%}
+    </div>
+    <div class="scena-busta appare" data-busta role="button" tabindex="0" aria-pressed="false" aria-label="Apri la busta di esempio">
+      <div class="busta">
+        <div class="busta-fondo"></div>
+        <div class="busta-biglietto" aria-hidden="true">
+          <div class="nomi">{{ s.nome_1 }}</div>
+          <div class="linea-rametto">{% render 'rametto' %}</div>
+          <div class="nomi">{{ s.nome_2 }}</div>
+          <div class="data">{{ s.data_esempio }}</div>
+        </div>
+        <div class="busta-tasca"></div>
+        <div class="busta-lembo"><i></i><i></i></div>
+        {% render 'ceralacca', i1: i1, i2: i2, id: section.id %}
+      </div>
+      <span class="busta-tocca">{{ s.invito_tocco }}</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Apertura con busta",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "occhiello", "label": "Occhiello", "default": "Inviti digitali per il tuo matrimonio" },
+    { "type": "text", "id": "titolo", "label": "Titolo", "default": "Il vostro sì, in una busta che si apre" },
+    { "type": "richtext", "id": "testo", "label": "Testo", "default": "<p>Un invito su misura da mandare su WhatsApp: busta con ceralacca, musica, conto alla rovescia, mappa, conferme e foto degli ospiti che arrivano direttamente nel vostro Google Drive.</p>" },
+    { "type": "text", "id": "bottone_1", "label": "Bottone principale", "default": "Guarda la demo" },
+    { "type": "url", "id": "link_1", "label": "Link principale (vuoto = demo)" },
+    { "type": "text", "id": "bottone_2", "label": "Bottone secondario", "default": "Pacchetti e prezzi" },
+    { "type": "url", "id": "link_2", "label": "Link secondario (vuoto = pacchetti)" },
+    { "type": "text", "id": "nota", "label": "Nota sotto i bottoni", "default": "Nessun abbonamento · bozza in 5 giorni · modifiche incluse" },
+    { "type": "header", "content": "Busta di esempio" },
+    { "type": "text", "id": "nome_1", "label": "Nome 1", "default": "Giulia" },
+    { "type": "text", "id": "nome_2", "label": "Nome 2", "default": "Marco" },
+    { "type": "text", "id": "data_esempio", "label": "Data", "default": "18 · 09 · 2027" },
+    { "type": "text", "id": "iniziale_1", "label": "Iniziale 1 sulla ceralacca", "default": "G" },
+    { "type": "text", "id": "iniziale_2", "label": "Iniziale 2 sulla ceralacca", "default": "M" },
+    { "type": "text", "id": "invito_tocco", "label": "Invito al tocco", "default": "Tocca per aprire" }
+  ],
+  "presets": [ { "name": "Apertura con busta" } ]
+}
+{% endschema %}

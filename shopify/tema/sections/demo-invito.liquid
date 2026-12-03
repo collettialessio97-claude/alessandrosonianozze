@@ -1,0 +1,62 @@
+{%- assign s = section.settings -%}
+<section class="sezione demo {{ s.sfondo }}" id="demo">
+  <div class="contenitore">
+    <div class="telefono-wrap appare">
+      <div class="telefono">
+        <div class="telefono-schermo"{% if s.url_demo != blank %} data-demo="{{ s.url_demo }}"{% endif %}>
+          <div class="telefono-segnaposto">
+            {%- if s.url_demo != blank -%}Caricamento…{%- else -%}Imposta l'indirizzo dell'invito demo nelle impostazioni della sezione{%- endif -%}
+          </div>
+        </div>
+      </div>
+      {%- if s.url_demo != blank -%}
+        <a class="link" href="{{ s.url_demo }}" target="_blank" rel="noopener">Apri a tutto schermo ↗</a>
+      {%- endif -%}
+    </div>
+    <div>
+      <div class="occhiello appare">{{ s.occhiello }}</div>
+      <h2 class="titolo appare">{{ s.titolo }}</h2>
+      <div class="sottotitolo rte appare">{{ s.testo }}</div>
+      <ul class="elenco-punti">
+        {%- for block in section.blocks -%}
+          <li class="appare" {{ block.shopify_attributes }}>
+            {% render 'icona', nome: block.settings.icona %}
+            <div><strong>{{ block.settings.titolo }}</strong><span>{{ block.settings.testo }}</span></div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Demo dell'invito",
+  "tag": "div",
+  "settings": [
+    { "type": "url", "id": "url_demo", "label": "Indirizzo dell'invito demo", "info": "Es. https://il-tuo-dominio-inviti.it/demo/" },
+    { "type": "select", "id": "sfondo", "label": "Sfondo", "default": "tinta", "options": [ { "value": "", "label": "Avorio" }, { "value": "tinta", "label": "Avorio sfumato" } ] },
+    { "type": "text", "id": "occhiello", "label": "Occhiello", "default": "Provalo adesso" },
+    { "type": "text", "id": "titolo", "label": "Titolo", "default": "Così lo riceveranno i vostri ospiti" },
+    { "type": "richtext", "id": "testo", "label": "Testo", "default": "<p>Tocca la busta sul telefono qui accanto: è un invito vero, uguale a quello che prepareremo per voi.</p>" }
+  ],
+  "blocks": [
+    { "type": "punto", "name": "Punto", "settings": [
+      { "type": "select", "id": "icona", "label": "Icona", "default": "busta", "options": [
+        { "value": "busta", "label": "Busta" }, { "value": "clessidra", "label": "Clessidra" }, { "value": "mappa", "label": "Mappa" },
+        { "value": "anelli", "label": "Anelli" }, { "value": "calice", "label": "Calice" }, { "value": "conferma", "label": "Conferma" },
+        { "value": "regalo", "label": "Regalo" }, { "value": "foto", "label": "Foto" }, { "value": "musica", "label": "Musica" },
+        { "value": "qr", "label": "QR" }, { "value": "drive", "label": "Drive" }, { "value": "telefono", "label": "Telefono" },
+        { "value": "pennello", "label": "Pennello" }, { "value": "cuore", "label": "Cuore" }, { "value": "lucchetto", "label": "Lucchetto" } ] },
+      { "type": "text", "id": "titolo", "label": "Titolo" },
+      { "type": "text", "id": "testo", "label": "Testo" }
+    ] }
+  ],
+  "presets": [ { "name": "Demo dell'invito", "blocks": [
+    { "type": "punto", "settings": { "icona": "busta", "titolo": "Busta animata", "testo": "Ceralacca con le vostre iniziali, foglie che cadono e la vostra musica." } },
+    { "type": "punto", "settings": { "icona": "clessidra", "titolo": "Conto alla rovescia", "testo": "Giorni, ore e minuti al vostro sì." } },
+    { "type": "punto", "settings": { "icona": "mappa", "titolo": "Luogo e programma", "testo": "Foto della location, mappa e scaletta della giornata." } },
+    { "type": "punto", "settings": { "icona": "conferma", "titolo": "Conferme ordinate", "testo": "Gli ospiti rispondono in un tocco, voi trovate tutto in un foglio Google." } }
+  ] } ]
+}
+{% endschema %}

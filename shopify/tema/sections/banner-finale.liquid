@@ -1,0 +1,31 @@
+{%- assign s = section.settings -%}
+<section class="sezione {{ s.sfondo }}">
+  <div class="contenitore stretto centro">
+    {%- if s.occhiello != blank -%}<div class="occhiello appare">{{ s.occhiello }}</div>{%- endif -%}
+    <p class="citazione appare" style="margin:1rem 0">{{ s.titolo }}</p>
+    <div class="linea-rametto appare">{% render 'rametto' %}</div>
+    {%- if s.testo != blank -%}<div class="sottotitolo rte appare">{{ s.testo }}</div>{%- endif -%}
+    <div class="bottoni appare">
+      {%- if s.bottone_1 != blank -%}<a class="bottone" href="{{ s.link_1 | default: '#pacchetti' }}">{{ s.bottone_1 }}</a>{%- endif -%}
+      {%- if s.bottone_2 != blank -%}<a class="bottone chiaro" href="{{ s.link_2 | default: '#demo' }}">{{ s.bottone_2 }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Invito all'azione",
+  "tag": "div",
+  "settings": [
+    { "type": "select", "id": "sfondo", "label": "Sfondo", "default": "tinta", "options": [ { "value": "", "label": "Avorio" }, { "value": "tinta", "label": "Avorio sfumato" }, { "value": "scura", "label": "Salvia" } ] },
+    { "type": "text", "id": "occhiello", "label": "Occhiello", "default": "Il vostro invito" },
+    { "type": "textarea", "id": "titolo", "label": "Frase", "default": "Il primo ricordo del vostro matrimonio\narriva in una busta" },
+    { "type": "richtext", "id": "testo", "label": "Testo" },
+    { "type": "text", "id": "bottone_1", "label": "Bottone principale", "default": "Scegli il pacchetto" },
+    { "type": "url", "id": "link_1", "label": "Link principale (vuoto = pacchetti)" },
+    { "type": "text", "id": "bottone_2", "label": "Bottone secondario", "default": "Riguarda la demo" },
+    { "type": "url", "id": "link_2", "label": "Link secondario (vuoto = demo)" }
+  ],
+  "presets": [ { "name": "Invito all'azione" } ]
+}
+{% endschema %}

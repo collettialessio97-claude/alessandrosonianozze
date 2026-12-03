@@ -1,0 +1,50 @@
+<footer class="piede">
+  <div class="contenitore">
+    <div class="colonne">
+      <div>
+        <a class="marchio" href="{{ routes.root_url }}">
+          {%- if settings.iniziale_1 != blank -%}{% render 'ceralacca', i1: settings.iniziale_1, i2: settings.iniziale_2, id: 'piede' %}{%- endif -%}
+          <span>{{ shop.name }}</span>
+        </a>
+        {%- if section.settings.testo != blank -%}<div class="rte">{{ section.settings.testo }}</div>{%- endif -%}
+        {%- if section.settings.email != blank -%}<p><a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></p>{%- endif -%}
+        {%- if section.settings.instagram != blank -%}<p><a href="{{ section.settings.instagram }}" rel="noopener" target="_blank">Instagram</a></p>{%- endif -%}
+      </div>
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.titolo | default: block.settings.menu.title }}</h3>
+          <ul>
+            {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="fondo">
+      <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}{% if section.settings.dati_legali != blank %} · {{ section.settings.dati_legali }}{% endif %}</span>
+      {%- if section.settings.mostra_pagamenti -%}
+        <span class="pagamenti">{%- for tipo in shop.enabled_payment_types -%}{{ tipo | payment_type_svg_tag }}{%- endfor -%}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Piè di pagina",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "richtext", "id": "testo", "label": "Testo", "default": "<p>Inviti digitali per il tuo matrimonio, fatti a mano uno per uno.</p>" },
+    { "type": "text", "id": "email", "label": "Email di contatto" },
+    { "type": "url", "id": "instagram", "label": "Link Instagram" },
+    { "type": "text", "id": "dati_legali", "label": "Dati legali (es. P. IVA)", "info": "Obbligatoria per legge in Italia se vendi come attività." },
+    { "type": "checkbox", "id": "mostra_pagamenti", "label": "Mostra icone dei pagamenti", "default": true }
+  ],
+  "blocks": [
+    { "type": "menu", "name": "Colonna menu", "settings": [
+      { "type": "text", "id": "titolo", "label": "Titolo" },
+      { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+    ] }
+  ],
+  "default": { "blocks": [ { "type": "menu", "settings": { "titolo": "Informazioni" } } ] }
+}
+{% endschema %}

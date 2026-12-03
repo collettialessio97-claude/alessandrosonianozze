@@ -9,14 +9,18 @@ inviti/                       ← pubblicato online (ogni cartella = un invito)
     luogo.jpg                 ← foto della location
     musica.mp3                ← musica (ora: carillon provvisorio)
     stampa-qr.html            ← cartoncini QR da stampare (generati, vedi sotto)
+  demo/                       ← invito dimostrativo (coppia inventata) mostrato nel negozio
   guida/index.html            ← guida per gli sposi (/guida/): attivano conferme e foto sul loro Drive
+shopify/                      ← negozio Cloud Wedding: tema Shopify + guida (shopify/README.md)
 google-apps-script/Codice.gs  ← codice del modello Google che gli sposi copiano
 docs/modello-google.md        ← come creare il modello (una volta) e flusso per ogni coppia
 strumenti/qr_foto.py          ← genera i cartoncini QR
+strumenti/zip_tema.sh         ← crea lo zip del tema Shopify da caricare
 netlify.toml                  ← configurazione pubblicazione
 ```
 
 ## Flusso per un nuovo invito
+0. Dopo l'acquisto su Shopify ti arriva l'email del questionario: il campo "Config invito" è il `config.js` già pronto.
 1. Copia una cartella esistente in `inviti/<nome1>-<nome2>/`.
 2. Modifica `config.js`, sostituisci `luogo.jpg` e `musica.mp3`.
 3. Pubblica (push su GitHub, Netlify si aggiorna da solo) e manda la bozza agli sposi.

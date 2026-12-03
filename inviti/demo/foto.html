@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le vostre foto · Giulia & Marco</title>
+<meta name="theme-color" content="#FBF8F1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+  :root{--carta:#FBF8F1;--carta2:#F3EEE4;--carta3:#E9E3D7;--inchiostro:#3A3530;--testo:#6A635B;--salvia:#6B7A66;--oro:#9B8B6F;--oro-chiaro:#D4C5B0;
+    --serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100svh;background:radial-gradient(ellipse at 50% 0,var(--carta2),var(--carta) 60%);color:var(--inchiostro);font-family:var(--sans);font-weight:300;line-height:1.7;
+    padding:3.5rem 1.4rem calc(3rem + env(safe-area-inset-bottom));text-align:center}
+  main{max-width:480px;margin:0 auto}
+  .occhiello{font-size:.72rem;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--oro)}
+  .nomi{font-family:var(--serif);font-style:italic;font-size:clamp(2.4rem,11vw,3.2rem);line-height:1.1;margin:.6rem 0 .3rem}
+  .nomi span{color:var(--oro);font-size:.6em;padding:0 .15em}
+  .rametto{width:90px;height:20px;margin:1.2rem auto;color:var(--salvia)}
+  p.intro{color:var(--testo);margin-bottom:2rem}
+  label.campo{display:block;text-align:left;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--oro);margin-bottom:.35rem}
+  input[type=text]{width:100%;padding:.8rem .95rem;border:1px solid var(--carta3);background:#fff;font:inherit;color:inherit;border-radius:2px;margin-bottom:1.4rem}
+  .scegli{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:2.2rem 1rem;border:1.5px dashed var(--oro-chiaro);background:rgba(255,253,248,.8);cursor:pointer;transition:.25s}
+  .scegli:hover,.scegli.sopra{background:#fff;border-color:var(--oro)}
+  .scegli svg{width:42px;height:42px;color:var(--oro)}
+  .scegli b{font-family:var(--serif);font-weight:500;font-size:1.35rem}
+  .scegli small{color:var(--testo);font-size:.8rem}
+  #file{display:none}
+  ul{list-style:none;margin-top:1.6rem;text-align:left;display:grid;gap:.6rem}
+  li{display:grid;grid-template-columns:44px 1fr auto;gap:.8rem;align-items:center;background:#fff;border:1px solid var(--carta3);padding:.5rem .7rem}
+  li .anteprima{width:44px;height:44px;object-fit:cover;background:var(--carta2);display:grid;place-items:center;font-size:1.1rem}
+  li .nome{font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  li .barra{height:3px;background:var(--carta3);margin-top:.35rem;overflow:hidden}
+  li .barra i{display:block;height:100%;width:0;background:var(--salvia);transition:width .2s}
+  li .stato{font-size:.75rem;color:var(--testo);min-width:3.2rem;text-align:right}
+  li.ok .stato{color:var(--salvia)} li.errore .stato{color:#A0453D}
+  .grazie{margin-top:2rem;font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--salvia);display:none}
+  .avviso{margin-top:2rem;padding:1rem;border:1px solid var(--oro-chiaro);background:#fff;color:var(--testo);font-size:.9rem}
+  footer{margin-top:3rem}
+  footer a{color:var(--oro);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--oro-chiaro);padding-bottom:.3rem}
+</style>
+</head>
+<body>
+<main>
+  <div class="occhiello">I vostri ricordi</div>
+  <div class="nomi" id="nomi"></div>
+  <div class="occhiello" style="color:var(--testo)" id="data"></div>
+  <svg class="rametto" viewBox="0 0 92 22" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M4 12c20 0 54-1 84-2"/><path d="M24 12c3-5 8-7 13-7M38 11.5c3-5 8-7 13-7M52 11c3-5 8-7 13-7M30 12c3 4 7 5 12 5M45 11.5c3 4 7 5 12 5M60 11c3 4 7 5 12 5"/><circle cx="88" cy="10" r="2" fill="currentColor" stroke="none"/></svg>
+  <p class="intro">Condividete con noi le foto e i video della giornata: li guarderemo tutti, uno per uno. Non serve nessun account.</p>
+
+  <div id="modulo">
+    <label class="campo" for="chi">Il vostro nome (facoltativo)</label>
+    <input type="text" id="chi" placeholder="Es. Zia Marta" autocomplete="name" maxlength="60">
+    <label class="scegli" id="scegli" for="file">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.6"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+      <b>Scegli foto e video</b>
+      <small id="limite"></small>
+    </label>
+    <input type="file" id="file" accept="image/*,video/*" multiple>
+  </div>
+  <div class="avviso" id="non-attivo" hidden>Il caricamento delle foto sarà attivo a breve. Tornate qui il giorno delle nozze!</div>
+
+  <ul id="lista"></ul>
+  <div class="grazie" id="grazie">Grazie! Le vostre foto sono arrivate agli sposi.</div>
+
+  <footer><a href="./#sito">Torna all'invito</a></footer>
+</main>
+
+<script>
+(() => {
+  const I = INVITO, $ = s => document.querySelector(s);
+  const MAX_MB = 35;
+  $("#nomi").innerHTML = `${I.sposi[0]}<span>&amp;</span>${I.sposi[1]}`;
+  const d = new Date(I.data);
+  $("#data").textContent = d.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+  $("#limite").textContent = `Potete sceglierne più di uno · massimo ${MAX_MB} MB per file`;
+  $("#chi").value = localStorage.getItem("ospite") || "";
+
+  if (I.demo) $("#non-attivo").textContent = "Invito dimostrativo: nell'invito vero qui gli ospiti caricano foto e video, che arrivano direttamente nel Google Drive degli sposi.";
+  if (!I.appsScript) { $("#modulo").hidden = true; $("#non-attivo").hidden = false; return; }
+
+  const MIME = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", heic: "image/heic", heif: "image/heif", webp: "image/webp", gif: "image/gif",
+                 mp4: "video/mp4", mov: "video/quicktime", m4v: "video/x-m4v", "3gp": "video/3gpp", webm: "video/webm" };
+  const coda = []; let attivo = false;
+
+  const aggiungi = files => {
+    [...files].forEach(file => {
+      const li = document.createElement("li");
+      const video = (file.type || "").startsWith("video") || /\.(mov|mp4|m4v|3gp|webm)$/i.test(file.name);
+      li.innerHTML = `<div class="anteprima">${video ? "🎬" : ""}</div><div><div class="nome"></div><div class="barra"><i></i></div></div><div class="stato">In coda</div>`;
+      li.querySelector(".nome").textContent = file.name;
+      if (!video && file.type.startsWith("image/")) {
+        const img = document.createElement("img"); img.className = "anteprima"; img.src = URL.createObjectURL(file);
+        img.onerror = () => img.replaceWith(Object.assign(document.createElement("div"), { className: "anteprima", textContent: "📷" }));
+        li.firstChild.replaceWith(img);
+      }
+      $("#lista").appendChild(li);
+      if (file.size > MAX_MB * 1024 * 1024) { li.classList.add("errore"); li.querySelector(".stato").textContent = "Troppo grande"; return; }
+      coda.push({ file, li });
+    });
+    $("#grazie").style.display = "none";
+    prossimo();
+  };
+
+  const leggi = file => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = ko; r.readAsDataURL(file); });
+
+  async function prossimo() {
+    if (attivo) return;
+    const voce = coda.shift();
+    if (!voce) { if ($("#lista .ok")) $("#grazie").style.display = "block"; return; }
+    attivo = true;
+    const { file, li } = voce, stato = li.querySelector(".stato"), barra = li.querySelector(".barra i");
+    try {
+      stato.textContent = "Preparo…";
+      const est = (file.name.split(".").pop() || "").toLowerCase();
+      const corpo = JSON.stringify({ tipo: "foto", sposi: `${I.sposi[0]} & ${I.sposi[1]}`, nome: $("#chi").value.trim(), file: file.name, mime: file.type || MIME[est] || "", dati: await leggi(file) });
+      await new Promise((ok, ko) => {
+        const x = new XMLHttpRequest();
+        x.open("POST", I.appsScript);
+        x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+        x.upload.onprogress = e => { if (e.lengthComputable) { const p = Math.round(e.loaded / e.total * 100); barra.style.width = p + "%"; stato.textContent = p + "%"; } };
+        x.onload = () => { try { const r = JSON.parse(x.responseText); r.ok ? ok() : ko(r.errore); } catch { ko(); } };
+        x.onerror = () => ko();
+        x.send(corpo);
+      });
+      li.classList.add("ok"); barra.style.width = "100%"; stato.textContent = "✓ Inviata";
+    } catch (e) {
+      li.classList.add("errore"); stato.textContent = "Errore";
+      li.title = e || "Invio non riuscito";
+    }
+    attivo = false; prossimo();
+  }
+
+  $("#chi").addEventListener("change", e => localStorage.setItem("ospite", e.target.value.trim()));
+  $("#file").addEventListener("change", e => { aggiungi(e.target.files); e.target.value = ""; });
+  const zona = $("#scegli");
+  ["dragover", "dragenter"].forEach(t => zona.addEventListener(t, e => { e.preventDefault(); zona.classList.add("sopra"); }));
+  ["dragleave", "drop"].forEach(t => zona.addEventListener(t, () => zona.classList.remove("sopra")));
+  zona.addEventListener("drop", e => { e.preventDefault(); aggiungi(e.dataTransfer.files); });
+})();
+</script>
+</body>
+</html>

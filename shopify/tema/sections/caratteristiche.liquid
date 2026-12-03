@@ -1,0 +1,55 @@
+{%- assign s = section.settings -%}
+<section class="sezione {{ s.sfondo }}" id="{{ s.ancora | default: section.id }}">
+  <div class="contenitore">
+    <div class="intestazione-sezione centro">
+      <div class="occhiello appare">{{ s.occhiello }}</div>
+      <h2 class="titolo appare">{{ s.titolo }}</h2>
+      {%- if s.testo != blank -%}<div class="sottotitolo rte appare">{{ s.testo }}</div>{%- endif -%}
+    </div>
+    <div class="griglia">
+      {%- for block in section.blocks -%}
+        <div class="carta-icona appare" {{ block.shopify_attributes }}>
+          {% render 'icona', nome: block.settings.icona %}
+          <h3>{{ block.settings.titolo }}</h3>
+          <p>{{ block.settings.testo }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Griglia caratteristiche",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "ancora", "label": "Ancora (per i link #)", "default": "invito" },
+    { "type": "select", "id": "sfondo", "label": "Sfondo", "default": "", "options": [ { "value": "", "label": "Avorio" }, { "value": "tinta", "label": "Avorio sfumato" } ] },
+    { "type": "text", "id": "occhiello", "label": "Occhiello", "default": "Cosa c'è dentro" },
+    { "type": "text", "id": "titolo", "label": "Titolo", "default": "Tutto quello che serve, niente carta" },
+    { "type": "richtext", "id": "testo", "label": "Testo" }
+  ],
+  "blocks": [
+    { "type": "voce", "name": "Voce", "settings": [
+      { "type": "select", "id": "icona", "label": "Icona", "default": "cuore", "options": [
+        { "value": "busta", "label": "Busta" }, { "value": "clessidra", "label": "Clessidra" }, { "value": "mappa", "label": "Mappa" },
+        { "value": "anelli", "label": "Anelli" }, { "value": "calice", "label": "Calice" }, { "value": "conferma", "label": "Conferma" },
+        { "value": "regalo", "label": "Regalo" }, { "value": "foto", "label": "Foto" }, { "value": "musica", "label": "Musica" },
+        { "value": "qr", "label": "QR" }, { "value": "drive", "label": "Drive" }, { "value": "telefono", "label": "Telefono" },
+        { "value": "pennello", "label": "Pennello" }, { "value": "cuore", "label": "Cuore" }, { "value": "lucchetto", "label": "Lucchetto" } ] },
+      { "type": "text", "id": "titolo", "label": "Titolo" },
+      { "type": "textarea", "id": "testo", "label": "Testo" }
+    ] }
+  ],
+  "presets": [ { "name": "Griglia caratteristiche", "blocks": [
+    { "type": "voce", "settings": { "icona": "busta", "titolo": "Busta con ceralacca", "testo": "Si apre al tocco con le vostre iniziali in oro, lo spago e un rametto di gypsophila." } },
+    { "type": "voce", "settings": { "icona": "musica", "titolo": "La vostra musica", "testo": "Un brano accompagna l'apertura e la lettura dell'invito." } },
+    { "type": "voce", "settings": { "icona": "mappa", "titolo": "Luogo e mappa", "testo": "Foto della location, indirizzo e indicazioni stradali in un tocco." } },
+    { "type": "voce", "settings": { "icona": "anelli", "titolo": "Programma e dress code", "testo": "La scaletta della giornata e la palette di colori suggerita agli ospiti." } },
+    { "type": "voce", "settings": { "icona": "drive", "titolo": "Conferme nel vostro Drive", "testo": "Ogni RSVP finisce in un foglio Google che solo voi potete vedere." } },
+    { "type": "voce", "settings": { "icona": "foto", "titolo": "Le foto degli ospiti", "testo": "Cartoncini con QR sui tavoli: gli ospiti caricano foto e video direttamente nel vostro Drive." } },
+    { "type": "voce", "settings": { "icona": "regalo", "titolo": "Lista nozze", "testo": "IBAN con copia in un tocco, senza doverlo dettare a nessuno." } },
+    { "type": "voce", "settings": { "icona": "lucchetto", "titolo": "I vostri dati restano vostri", "testo": "Conferme e foto non passano dai nostri server: restano nel vostro Google Drive." } }
+  ] } ]
+}
+{% endschema %}

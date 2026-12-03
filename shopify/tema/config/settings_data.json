@@ -1,0 +1,13 @@
+{
+  "current": "Predefinito",
+  "presets": {
+    "Predefinito": {
+      "colore_carta": "#FBF8F1",
+      "colore_salvia": "#6B7A66",
+      "colore_oro": "#9B8B6F",
+      "colore_inchiostro": "#3A3530",
+      "iniziale_1": "C",
+      "iniziale_2": "W"
+    }
+  }
+}

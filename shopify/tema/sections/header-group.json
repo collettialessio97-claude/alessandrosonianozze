@@ -1,0 +1,6 @@
+{
+  "type": "header",
+  "name": "Intestazione",
+  "sections": { "header": { "type": "header", "settings": {} } },
+  "order": ["header"]
+}

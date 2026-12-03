@@ -1,0 +1,16 @@
+<section class="sezione">
+  <div class="contenitore">
+    <div class="intestazione-sezione centro"><h1 class="titolo">Collezioni</h1></div>
+    <div class="griglia-prodotti">
+      {%- for c in collections -%}
+        <a class="scheda" href="{{ c.url }}">
+          <div class="immagine">{%- if c.featured_image -%}{{ c.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: c.title }}{%- else -%}{% render 'ceralacca', i1: settings.iniziale_1, i2: settings.iniziale_2, id: c.id %}{%- endif -%}</div>
+          <h3>{{ c.title }}</h3>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Elenco collezioni", "settings": [] }
+{% endschema %}

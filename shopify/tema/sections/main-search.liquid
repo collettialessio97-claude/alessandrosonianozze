@@ -1,0 +1,28 @@
+<section class="sezione">
+  <div class="contenitore">
+    <div class="intestazione-sezione centro">
+      <h1 class="titolo">Cerca</h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="stretto" style="display:flex;gap:.6rem">
+        <label class="nascosto" for="cerca">Cerca</label>
+        <input type="search" id="cerca" name="q" value="{{ search.terms | escape }}" placeholder="Cosa cercate?">
+        <input type="hidden" name="type" value="product,page">
+        <button class="bottone" type="submit">Cerca</button>
+      </form>
+    </div>
+    {%- if search.performed -%}
+      {%- paginate search.results by 24 -%}
+        <div class="griglia-prodotti">
+          {%- for r in search.results -%}
+            {%- if r.object_type == 'product' -%}{% render 'scheda-prodotto', prodotto: r %}
+            {%- else -%}<a class="scheda" href="{{ r.url }}"><h3>{{ r.title }}</h3><p>{{ r.content | strip_html | truncate: 120 }}</p></a>{%- endif -%}
+          {%- else -%}<p class="centro">Nessun risultato per «{{ search.terms | escape }}».</p>
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}<nav class="paginazione">{{ paginate | default_pagination: previous: '←', next: '→' }}</nav>{%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Ricerca", "settings": [] }
+{% endschema %}

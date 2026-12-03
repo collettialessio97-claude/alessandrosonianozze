@@ -1,0 +1,20 @@
+<section class="sezione">
+  <div class="contenitore">
+    <div class="intestazione-sezione centro"><div class="occhiello">Diario</div><h1 class="titolo">{{ blog.title }}</h1></div>
+    {%- paginate blog.articles by 12 -%}
+      <div class="griglia-prodotti">
+        {%- for a in blog.articles -%}
+          <a class="scheda appare" href="{{ a.url }}">
+            <div class="immagine">{%- if a.image -%}{{ a.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: a.title }}{%- else -%}{% render 'ceralacca', i1: settings.iniziale_1, i2: settings.iniziale_2, id: a.id %}{%- endif -%}</div>
+            <h3>{{ a.title }}</h3>
+            <div class="prezzo">{{ a.published_at | date: '%d/%m/%Y' }}</div>
+          </a>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}<nav class="paginazione">{{ paginate | default_pagination: previous: '←', next: '→' }}</nav>{%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

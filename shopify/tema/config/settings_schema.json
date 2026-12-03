@@ -1,0 +1,29 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Busta",
+    "theme_version": "1.0.0",
+    "theme_author": "Cloud Wedding",
+    "theme_documentation_url": "https://github.com/collettialessio97-claude/alessandrosonianozze/tree/main/shopify",
+    "theme_support_url": "https://github.com/collettialessio97-claude/alessandrosonianozze/tree/main/shopify"
+  },
+  {
+    "name": "Marchio",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo (vuoto = ceralacca + nome del negozio)" },
+      { "type": "text", "id": "iniziale_1", "label": "Prima lettera sulla ceralacca del marchio", "default": "C" },
+      { "type": "text", "id": "iniziale_2", "label": "Seconda lettera (vuoto = una sola)", "default": "W" },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon (quadrata, 96×96)" },
+      { "type": "image_picker", "id": "immagine_condivisione", "label": "Immagine per le condivisioni social (1200×630)" }
+    ]
+  },
+  {
+    "name": "Colori",
+    "settings": [
+      { "type": "color", "id": "colore_carta", "label": "Avorio (sfondo)", "default": "#FBF8F1" },
+      { "type": "color", "id": "colore_salvia", "label": "Salvia", "default": "#6B7A66" },
+      { "type": "color", "id": "colore_oro", "label": "Oro / tortora (bottoni)", "default": "#9B8B6F" },
+      { "type": "color", "id": "colore_inchiostro", "label": "Inchiostro (testo)", "default": "#3A3530" }
+    ]
+  }
+]

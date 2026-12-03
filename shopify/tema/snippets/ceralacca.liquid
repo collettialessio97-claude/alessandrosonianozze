@@ -1,0 +1,27 @@
+{%- comment -%}
+  Sigillo in ceralacca oro, come nell'invito.
+  Parametri: i1, i2 (iniziali), id (suffisso univoco per i gradienti), classe
+{%- endcomment -%}
+{%- assign sid = id | default: 'c' -%}
+<svg class="ceralacca {{ classe }}" viewBox="130 120 140 170" role="img" aria-label="Sigillo {{ i1 }} {{ i2 }}">
+  <defs>
+    <radialGradient id="oro-{{ sid }}" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#F6E2AE"/><stop offset=".35" stop-color="#DDBB78"/><stop offset=".75" stop-color="#B88F4B"/><stop offset="1" stop-color="#8C6A31"/></radialGradient>
+    <radialGradient id="oroin-{{ sid }}" cx="60%" cy="70%" r="75%"><stop offset="0" stop-color="#E6C886"/><stop offset=".6" stop-color="#CFA963"/><stop offset="1" stop-color="#A9823F"/></radialGradient>
+    <filter id="ombra-{{ sid }}" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#2E3829" flood-opacity=".45"/></filter>
+  </defs>
+  <g filter="url(#ombra-{{ sid }})">
+    <path fill="url(#oro-{{ sid }})" d="M200 128c12 0 16 5 26 7s18 0 25 8 5 15 10 22 13 10 13 22-7 14-8 24 6 16 0 26-15 8-22 15-8 15-20 17-16-4-25-4-16 7-26 3-8-13-17-17-17-5-21-14 4-16 3-25-9-15-6-25 13-10 17-18 3-16 11-21 16 1 24-2 14-15 26-15z"/>
+    <circle cx="200" cy="205" r="50" fill="url(#oroin-{{ sid }})"/>
+    <circle cx="200" cy="205" r="50" fill="none" stroke="#8A6630" stroke-width="2.4" opacity=".7"/>
+    <circle cx="200" cy="205" r="51.8" fill="none" stroke="#FBE7B4" stroke-width="1.2" opacity=".7"/>
+    <g font-family="Cormorant Garamond,Georgia,serif" font-weight="500" font-size="48" text-anchor="middle">
+      <text x="180.3" y="223.6" fill="#7C5B27" opacity=".55">{{ i1 }}</text>
+      <text x="222.3" y="223.6" fill="#7C5B27" opacity=".55">{{ i2 }}</text>
+      <text x="179" y="222" fill="#F0D79F">{{ i1 }}</text>
+      <text x="221" y="222" fill="#F0D79F">{{ i2 }}</text>
+      <path d="M201 177v56" stroke="#7C5B27" stroke-width="2" opacity=".55"/>
+      <path d="M200 176v56" stroke="#E9CD90" stroke-width="1.6"/>
+    </g>
+    <ellipse cx="168" cy="160" rx="22" ry="9" fill="#FFF6DC" opacity=".35" transform="rotate(-35 168 160)"/>
+  </g>
+</svg>

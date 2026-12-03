@@ -1,0 +1,42 @@
+{%- assign s = section.settings -%}
+<section class="sezione {{ s.sfondo }}" id="{{ s.ancora | default: section.id }}">
+  <div class="contenitore">
+    <div class="intestazione-sezione centro">
+      <div class="occhiello appare">{{ s.occhiello }}</div>
+      <h2 class="titolo appare">{{ s.titolo }}</h2>
+    </div>
+    <ol class="passaggi">
+      {%- for block in section.blocks -%}
+        <li class="appare" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.titolo }}</h3>
+          <p>{{ block.settings.testo }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Come funziona",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "ancora", "label": "Ancora (per i link #)", "default": "come-funziona" },
+    { "type": "select", "id": "sfondo", "label": "Sfondo", "default": "scura", "options": [ { "value": "", "label": "Avorio" }, { "value": "tinta", "label": "Avorio sfumato" }, { "value": "scura", "label": "Salvia" } ] },
+    { "type": "text", "id": "occhiello", "label": "Occhiello", "default": "Come funziona" },
+    { "type": "text", "id": "titolo", "label": "Titolo", "default": "Dal sì all'invito in quattro passi" }
+  ],
+  "blocks": [
+    { "type": "passo", "name": "Passo", "settings": [
+      { "type": "text", "id": "titolo", "label": "Titolo" },
+      { "type": "textarea", "id": "testo", "label": "Testo" }
+    ] }
+  ],
+  "presets": [ { "name": "Come funziona", "blocks": [
+    { "type": "passo", "settings": { "titolo": "Scegliete il pacchetto", "testo": "Acquistate online in pochi minuti, con carta, PayPal o Apple Pay." } },
+    { "type": "passo", "settings": { "titolo": "Raccontateci di voi", "testo": "Dopo l'acquisto compilate un breve modulo: nomi, data, luogo, programma, colori." } },
+    { "type": "passo", "settings": { "titolo": "Ricevete la bozza", "testo": "Entro 5 giorni lavorativi vi mandiamo il link. Le modifiche sono incluse." } },
+    { "type": "passo", "settings": { "titolo": "Inviatelo a tutti", "testo": "Un link da mandare su WhatsApp o per email. Conferme e foto arrivano nel vostro Drive." } }
+  ] } ]
+}
+{% endschema %}
