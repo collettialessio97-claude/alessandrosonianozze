@@ -129,7 +129,7 @@ const INVITO = {
     zona: ${q(zona)},
     descrizione: ${da(valore("descrizione"), "TODO: da scrivere")},
     query: ${q([luogo, indirizzo || zona].filter(Boolean).join(", "))},
-    foto: ${valore("foto") === "Illustrazione" ? '""' : '"luogo.jpg"                       // TODO: foto in arrivo dagli sposi'},
+    foto: ${valore("foto") === "Illustrazione" ? '"",' : '"luogo.jpg",                      // TODO: foto in arrivo dagli sposi'}
     creditiFoto: ""
   },${valore("luogo2") ? `\n  // Secondo luogo indicato: ${valore("luogo2").replace(/\*\//g, "")}` : ""}
   citazioneApertura: ${da(valore("cit1"), "TODO: da scrivere")},
