@@ -28,7 +28,7 @@ const INVITO = {
     occhiello: "Se vi fa piacere",
     titolo: "Eleganza naturale",
     testo: "Nessun obbligo: venite come vi sentite più a vostro agio! Se volete un'ispirazione, i colori delle colline sono i nostri preferiti: toni chiari e naturali, perfetti per una giornata all'aperto.",
-    colori: [["Verde salvia", "#A3B09A"], ["Avorio", "#E9DFCB"], ["Bianco", "#FFFFFF"], ["Beige", "#C9B79C"], ["Verde bosco", "#5F6F55"]]
+    colori: [["Verde salvia", "#A3B09A"], ["Avorio", "#E9DFCB"], ["Beige", "#C9B79C"], ["Verde bosco", "#5F6F55"]]
   },
   rsvp: { entro: "31 maggio 2027", whatsapp: "" },     // whatsapp: riserva se manca appsScript
   // Link dello script Google degli sposi (conferme nel foglio + foto nel Drive).
