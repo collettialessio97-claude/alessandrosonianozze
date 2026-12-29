@@ -13,6 +13,7 @@ inviti/                       ← pubblicato online (ogni cartella = un invito)
 google-apps-script/Codice.gs  ← codice del modello Google che gli sposi copiano
 docs/modello-google.md        ← come creare il modello (una volta) e flusso per ogni coppia
 strumenti/qr_foto.py          ← genera i cartoncini QR
+strumenti/invito_cartaceo.py  ← genera l'invito cartaceo A5 fronte/retro (cartaceo/<sposi>/)
 netlify.toml                  ← configurazione pubblicazione
 ```
 
