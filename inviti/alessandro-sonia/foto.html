@@ -116,19 +116,20 @@
       stato.textContent = "Preparo…";
       const est = (file.name.split(".").pop() || "").toLowerCase();
       const corpo = JSON.stringify({ tipo: "foto", sposi: `${I.sposi[0]} & ${I.sposi[1]}`, nome: $("#chi").value.trim(), file: file.name, mime: file.type || MIME[est] || "", dati: await leggi(file) });
-      await new Promise((ok, ko) => {
-        const x = new XMLHttpRequest();
-        x.open("POST", I.appsScript);
-        x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
-        x.upload.onprogress = e => { if (e.lengthComputable) { const p = Math.round(e.loaded / e.total * 100); barra.style.width = p + "%"; stato.textContent = p + "%"; } };
-        x.onload = () => { try { const r = JSON.parse(x.responseText); r.ok ? ok() : ko(r.errore); } catch { ko(); } };
-        x.onerror = () => ko();
-        x.send(corpo);
-      });
+      // Invio "semplice" (fetch, testo): niente controllo preliminare CORS, che lo script Google non gestisce.
+      // La barra è stimata (circa 1 MB al secondo) perché fetch non dà l'avanzamento reale.
+      stato.textContent = "Invio…";
+      const inizio = Date.now(), mb = corpo.length / 1048576;
+      const timer = setInterval(() => { const p = Math.min(92, (Date.now() - inizio) / 10 / Math.max(mb, .3)); barra.style.width = p + "%"; }, 200);
+      try {
+        const r = await (await fetch(I.appsScript, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: corpo })).json();
+        if (!r.ok) throw r.errore || "Invio non riuscito";
+      } finally { clearInterval(timer); }
       li.classList.add("ok"); barra.style.width = "100%"; stato.textContent = "✓ Inviata";
     } catch (e) {
       li.classList.add("errore"); stato.textContent = "Errore";
-      li.title = e || "Invio non riuscito";
+      li.title = String(e || "Invio non riuscito");
+      li.querySelector(".nome").textContent += " — " + (typeof e === "string" ? e : "invio non riuscito, riprovate");
     }
     attivo = false; prossimo();
   }
