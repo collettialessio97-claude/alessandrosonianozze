@@ -5,7 +5,8 @@ Uso:
     python strumenti/invito_cartaceo.py inviti/alessandro-sonia https://<sito>/
 
 Legge i dati da inviti/<sposi>/config.js (serve Node.js) e crea
-cartaceo/<sposi>/invito.html e cartaceo/<sposi>/invito-cartaceo.pdf (serve Playwright).
+in cartaceo/<sposi>/ due versioni: invito-cartaceo.pdf (retro con QR)
+e invito-cartaceo-completo.pdf (retro con tutte le informazioni, per chi non usa il telefono) (serve Playwright).
 """
 import io
 import json
@@ -58,13 +59,51 @@ def qr_svg(url: str) -> str:
     return re.sub(r"<\?xml[^>]*>", "", buf.getvalue().decode())
 
 
-def html(c: dict, url: str) -> str:
+def retro_completo(c: dict) -> str:
+    """Retro con tutte le informazioni scritte, per chi non usa il telefono."""
+    s1, s2 = c["sposi"]
+    prog = "".join(f'<li><span class="o">{(p["ora"] or "a seguire").replace(":", ".")}</span>'
+                   f'<span class="t">{p["titolo"]}</span></li>' for p in c["programma"])
+    dc, rg, lg = c["dressCode"], c["regalo"], c["luogo"]
+    colori = ", ".join(n.lower() for n, _ in dc["colori"])
+    pallini = "".join(f'<i style="background:{h}"></i>' for _, h in dc["colori"])
+    return f"""<section class="pagina completo">
+  <div class="occhiello">Il programma</div>
+  <ul class="prog">{prog}</ul>
+  <p class="nota">{lg["nome"]} · {lg["indirizzo"]}</p>
+  {RAMETTO}
+  <div class="occhiello">Come vestirsi · {dc["occhiello"].lower()}</div>
+  <p class="blocco">Nessun obbligo, venite come vi sentite più a vostro agio. Se volete un'ispirazione, amiamo i colori delle colline: {colori}.</p>
+  <div class="pallini">{pallini}</div>
+  {RAMETTO}
+  <div class="occhiello">Lista nozze</div>
+  <p class="blocco">{rg["testo"]}</p>
+  <p class="iban">IBAN {rg["iban"]}<br><span>intestato a {rg["intestatario"].replace(" / ", " e ")}</span></p>
+  {RAMETTO}
+  <p class="rsvp">Vi chiediamo gentilmente di farci sapere<br>se sarete dei nostri entro il {c["rsvp"]["entro"]}</p>
+  <div class="firma">{s1} &amp; {s2}</div>
+</section>"""
+
+
+def html(c: dict, url: str, completo: bool = False) -> str:
     s1, s2 = c["sposi"]
     d = datetime.fromisoformat(c["data"])
     data = f'{c.get("giornoSettimana", "")} {d.day} {MESI[d.month - 1]} {d.year}'.strip()
     ora = d.strftime("ore %H:%M").replace(":", ".")
     cit = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", c["citazioneApertura"]).replace("\n", "<br>")
     luogo = c["luogo"]
+    retro = retro_completo(c) if completo else f"""<section class="pagina">
+  <div class="occhiello">Tutti i dettagli</div>
+  <div class="titolo">Il nostro invito digitale</div>
+  <p class="testo">Inquadrate il codice con il telefono: troverete il programma della giornata, la mappa, qualche consiglio per vestirsi e la lista nozze, e potrete confermare la vostra presenza.</p>
+  <div class="qr">{qr_svg(url)}</div>
+  <div class="url">{url.split("://")[-1].rstrip("/")}</div>
+  {RAMETTO}
+  <p class="rsvp">Vi chiediamo gentilmente di confermare<br>entro il {c["rsvp"]["entro"]}</p>
+  <div class="firma">{s1} &amp; {s2}</div>
+  <div class="piccolo">{d.day:02d} · {d.month:02d} · {d.year}</div>
+</section>
+"""
     return f"""<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Invito cartaceo · {s1} & {s2}</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <style>
@@ -94,6 +133,23 @@ body{{background:#ddd;font-family:Jost,sans-serif;font-weight:300;color:#3A3530}
 .rsvp{{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12.5pt;line-height:1.4;margin-top:1mm}}
 .firma{{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17pt;color:#9B8B6F;margin-top:6mm}}
 .piccolo{{font-size:7pt;letter-spacing:.34em;color:#6A635B;margin-top:1.5mm}}
+
+.completo{{justify-content:center;padding:14mm 15mm}}
+.completo .occhiello{{font-size:8pt;color:#8A7A5E}}
+.completo .rametto{{margin:3.2mm auto}}
+.prog{{list-style:none;margin:2.5mm 0 1.5mm;width:84mm}}
+.prog li{{display:flex;align-items:baseline;gap:4mm;padding:.9mm 0;border-bottom:.15mm dotted #D4C5B0}}
+.prog li:last-child{{border:0}}
+.prog .o{{width:22mm;text-align:right;font-size:9.5pt;letter-spacing:.06em;color:#6B7A66;font-weight:400}}
+.prog .t{{font-family:'Cormorant Garamond',serif;font-size:14pt;text-align:left}}
+.nota{{font-size:9pt;color:#5A544C}}
+.blocco{{font-size:10pt;line-height:1.5;color:#4A443D;max-width:104mm;margin-top:1.8mm}}
+.pallini{{display:flex;gap:2.5mm;justify-content:center;margin-top:2mm}}
+.pallini i{{width:5mm;height:5mm;border-radius:50%;border:.2mm solid #CFC3AE}}
+.iban{{font-size:10.5pt;letter-spacing:.05em;margin-top:2mm;font-weight:400;color:#3A3530}}
+.iban span{{font-size:9pt;letter-spacing:0;font-weight:300;color:#5A544C}}
+.completo .rsvp{{font-size:14pt}}
+.completo .firma{{margin-top:3.5mm}}
 @media print{{body{{background:none}}.pagina{{margin:0}}}}
 </style></head><body>
 
@@ -110,17 +166,7 @@ body{{background:#ddd;font-family:Jost,sans-serif;font-weight:300;color:#3A3530}
   <div class="indirizzo">{luogo["indirizzo"]}</div>
 </section>
 
-<section class="pagina">
-  <div class="occhiello">Tutti i dettagli</div>
-  <div class="titolo">Il nostro invito digitale</div>
-  <p class="testo">Inquadrate il codice con il telefono: troverete il programma della giornata, la mappa, qualche consiglio per vestirsi e la lista nozze, e potrete confermare la vostra presenza.</p>
-  <div class="qr">{qr_svg(url)}</div>
-  <div class="url">{url.split("://")[-1].rstrip("/")}</div>
-  {RAMETTO}
-  <p class="rsvp">Vi chiediamo gentilmente di confermare<br>entro il {c["rsvp"]["entro"]}</p>
-  <div class="firma">{s1} &amp; {s2}</div>
-  <div class="piccolo">{d.day:02d} · {d.month:02d} · {d.year}</div>
-</section>
+{retro}
 </body></html>"""
 
 
@@ -129,16 +175,20 @@ def main(cartella: str, url: str) -> None:
     c = leggi_config(src)
     out = Path("cartaceo") / src.name
     out.mkdir(parents=True, exist_ok=True)
-    pagina = out / "invito.html"
-    pagina.write_text(html(c, url), encoding="utf-8")
-    pdf = out / "invito-cartaceo.pdf"
+    for completo, nome in ((False, "invito-cartaceo"), (True, "invito-cartaceo-completo")):
+        pagina = out / f"{nome}.html"
+        pagina.write_text(html(c, url, completo), encoding="utf-8")
+        stampa(pagina, out / f"{nome}.pdf")
+
+
+def stampa(pagina: Path, pdf: Path) -> None:
     subprocess.run(["node", "-e", f"""
 const {{ chromium }} = require('playwright');
 (async () => {{ const b = await chromium.launch(); const p = await b.newPage();
   await p.goto('file://{pagina.resolve()}', {{ waitUntil: 'networkidle' }}); await p.evaluate(() => document.fonts.ready);
   await p.pdf({{ path: '{pdf.resolve()}', preferCSSPageSize: true, printBackground: true }}); await b.close(); }})();
 """], check=True)
-    print(f"Creati {pagina} e {pdf}")
+    print(f"Creato {pdf}")
 
 
 if __name__ == "__main__":
