@@ -14,6 +14,7 @@ google-apps-script/Codice.gs  ← codice del modello Google che gli sposi copian
 docs/modello-google.md        ← come creare il modello (una volta) e flusso per ogni coppia
 strumenti/qr_foto.py          ← genera i cartoncini QR
 strumenti/invito_cartaceo.py  ← genera l'invito cartaceo A5 fronte/retro (cartaceo/<sposi>/)
+strumenti/stelline.py         ← genera i cartellini per le stelline scintillanti (A4, 9 per foglio)
 netlify.toml                  ← configurazione pubblicazione
 ```
 
