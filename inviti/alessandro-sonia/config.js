@@ -3,7 +3,7 @@
 const INVITO = {
   sposi: ["Alessandro", "Sonia"],
   iniziali: ["A", "S"],                       // sulla ceralacca
-  data: "2027-07-16T16:00:00",                // TODO: orario cerimonia
+  data: "2027-07-16T16:30:00",                // orario cerimonia
   giornoSettimana: "Venerdì",
   luogo: {
     nome: "Antico Podere Tota Virginia",
@@ -14,18 +14,20 @@ const INVITO = {
     foto: "luogo.jpg",                       // foto nella cartella; "" = illustrazione
     creditiFoto: ""                          // es. "Foto: Nome Autore, CC BY-SA 4.0"
   },
-  citazioneApertura: "Tra i filari e la luce d'estate\nabbiamo scelto il nostro per sempre",
-  testoInvito: "Venerdì 16 luglio 2027 ci promettiamo amore tra le colline delle Langhe. Sarà una giornata di sole, vino e persone care: e voi ne fate parte.",
+  // *parola* = evidenziata in oro
+  citazioneApertura: "Tra i filari delle Langhe,\ndove la terra *intreccia* promesse\ne il vento sa di per sempre",
+  testoInvito: "Sarà una giornata di luce e natura, tra i filari e le colline che amiamo. Venerdì 16 luglio 2027, nel cuore delle Langhe, celebreremo il nostro amore e vorremmo avervi accanto.",
   programma: [                                 // orario opzionale: "" = "A seguire"
-    { ora: "16:00", titolo: "Cerimonia", icona: "anelli" },
+    { ora: "16:30", titolo: "Cerimonia", icona: "anelli" },
     { ora: "",      titolo: "Aperitivo tra le vigne", icona: "calice" },
     { ora: "",      titolo: "Cena", icona: "piatto" },
     { ora: "",      titolo: "Taglio della torta", icona: "torta" },
     { ora: "",      titolo: "Festa", icona: "brindisi" }
   ],
   dressCode: {
+    occhiello: "Se vi fa piacere",
     titolo: "Eleganza naturale",
-    testo: "Ispiratevi ai colori delle colline: toni chiari e naturali, perfetti per una giornata all'aperto.",
+    testo: "Nessun obbligo: venite come vi sentite più a vostro agio! Se volete un'ispirazione, i colori delle colline sono i nostri preferiti: toni chiari e naturali, perfetti per una giornata all'aperto.",
     colori: [["Verde salvia", "#A3B09A"], ["Avorio", "#E9DFCB"], ["Bianco", "#FFFFFF"], ["Beige", "#C9B79C"], ["Verde bosco", "#5F6F55"]]
   },
   rsvp: { entro: "31 maggio 2027", whatsapp: "" },     // whatsapp: riserva se manca appsScript
@@ -34,11 +36,11 @@ const INVITO = {
   appsScript: "",
   fotoLink: "foto.html",                                // pagina di caricamento foto (il QR punta qui)
   regalo: {
-    testo: "Il regalo più bello è avervi con noi. Se desiderate farci un pensiero, ci aiuterete a realizzare il nostro viaggio di nozze.",
-    iban: "IT00 X000 0000 0000 0000 0000 000",           // TODO
-    intestatario: "Alessandro e Sonia",
-    causale: "Regalo di nozze"
+    testo: "Avervi accanto è già il dono più bello. Se desiderate farci un regalo, ci aiuterete a far crescere i sogni che coltiviamo insieme.",
+    iban: "IT88 Q031 3801 1000 0001 3124 839",
+    intestatario: "Sonia Morisco / Alessandro Bassi",
+    causale: "Regalo di nozze Alessandro e Sonia"
   },
-  citazioneChiusura: "E quando il sole\nscenderà dietro le vigne\nsapremo che è solo\nl'inizio",
+  citazioneChiusura: "E quando il sole\nsi adagerà sulle colline\nsapremo che questo giorno\nè solo l'inizio",
   musica: "musica.mp3"                                 // file nella stessa cartella; "" = niente musica
 };

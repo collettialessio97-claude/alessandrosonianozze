@@ -32,7 +32,6 @@ netlify.toml                  ← configurazione pubblicazione
 Anteprima del sito senza busta: aggiungi `#sito` all'indirizzo.
 
 ## TODO alessandro-sonia
-- orari del programma, scadenza RSVP
-- IBAN
+- scadenza RSVP (ora 31 maggio 2027, da confermare)
 - URL dello script degli sposi (`appsScript`)
 - brano musicale definitivo (con diritti d'uso)
