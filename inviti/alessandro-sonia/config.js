@@ -33,7 +33,7 @@ const INVITO = {
   rsvp: { entro: "31 maggio 2027", whatsapp: "" },     // whatsapp: riserva se manca appsScript
   // Link dello script Google degli sposi (conferme nel foglio + foto nel Drive).
   // Si ottiene seguendo docs/guida-sposi.md. Vuoto = conferme via WhatsApp e foto disattivate.
-  appsScript: "",
+  appsScript: "https://script.google.com/macros/s/AKfycbxvHrCR1j4UjCiDkK3FnuhKh1eGoJjv06wHwxV_PscwfDRztjpxPuXZXqpBGnGbdG-E/exec",
   fotoLink: "foto.html",                                // pagina di caricamento foto (il QR punta qui)
   regalo: {
     testo: "Avervi accanto è già il dono più bello. Se desiderate farci un regalo, ci aiuterete a far crescere i sogni che coltiviamo insieme.",
