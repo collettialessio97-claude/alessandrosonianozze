@@ -28,19 +28,31 @@ RAMETTO = ('<svg class="rametto" viewBox="0 0 92 22" fill="none" stroke="current
            '<circle cx="88" cy="10" r="2" fill="currentColor" stroke="none"/></svg>')
 
 
-def sigillo(i1: str, i2: str) -> str:
-    return f"""<svg class="sigillo" viewBox="124 124 152 164"><defs>
-<radialGradient id="oroP" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#F6E2AE"/><stop offset=".35" stop-color="#DDBB78"/><stop offset=".75" stop-color="#B88F4B"/><stop offset="1" stop-color="#8C6A31"/></radialGradient>
-<radialGradient id="oroPin" cx="60%" cy="70%" r="75%"><stop offset="0" stop-color="#E6C886"/><stop offset=".6" stop-color="#CFA963"/><stop offset="1" stop-color="#A9823F"/></radialGradient></defs>
-<path fill="url(#oroP)" d="M200 128c12 0 16 5 26 7s18 0 25 8 5 15 10 22 13 10 13 22-7 14-8 24 6 16 0 26-15 8-22 15-8 15-20 17-16-4-25-4-16 7-26 3-8-13-17-17-17-5-21-14 4-16 3-25-9-15-6-25 13-10 17-18 3-16 11-21 16 1 24-2 14-15 26-15z"/>
-<circle cx="200" cy="205" r="50" fill="url(#oroPin)"/>
-<circle cx="200" cy="205" r="50" fill="none" stroke="#8A6630" stroke-width="2.4" opacity=".7"/>
-<circle cx="200" cy="205" r="51.8" fill="none" stroke="#FBE7B4" stroke-width="1.2" opacity=".7"/>
-<g font-family="Cormorant Garamond,serif" font-weight="500" font-size="48" text-anchor="middle">
-<text x="179" y="222" fill="#6A4C1E" opacity=".8" transform="translate(1.3 1.6)">{i1}</text><text x="221" y="222" fill="#6A4C1E" opacity=".8" transform="translate(1.3 1.6)">{i2}</text>
-<text x="179" y="222" fill="#E4C484">{i1}</text><text x="221" y="222" fill="#E4C484">{i2}</text>
-<path d="M200 176v56" stroke="#6A4C1E" stroke-width="2" opacity=".8" transform="translate(1 1)"/><path d="M200 176v56" stroke="#E9CD90" stroke-width="1.6"/></g>
-<ellipse cx="168" cy="160" rx="22" ry="9" fill="#FFF6DC" opacity=".35" transform="rotate(-35 168 160)"/></svg>"""
+VERDE = "#3F4D25"  # verde oliva delle etichette di vino e confetti
+
+
+def monogramma(i1: str, i2: str, data: str) -> str:
+    """Monogramma in stile etichetta: cerchio aperto, iniziali, data, cuore e rametto d'ulivo."""
+    import math
+    foglie = []
+    for k in range(7):
+        t = k / 6
+        x, y = 24 + 34 * t, 110 + 58 * t - 8 * math.sin(t * math.pi)
+        ang = math.degrees(math.atan2(58 - 8 * math.pi * math.cos(t * math.pi), 34))
+        for lato in (-1, 1):
+            if k == 0 and lato == 1:
+                continue
+            foglie.append(f'<path d="M0 0C3 -2.6 9 -2.6 13 0C9 2.6 3 2.6 0 0Z" '
+                          f'transform="translate({x:.1f} {y:.1f}) rotate({ang + 180 + lato * 42:.0f}) scale(1.25)"/>')
+    return f"""<svg class="sigillo" viewBox="0 0 200 200" fill="none" stroke="{VERDE}" stroke-linecap="round">
+<path d="M173.3 73.3A78 78 0 0 1 61 167.5M26.7 126.7A78 78 0 0 1 126.7 26.7" stroke-width="1.6"/>
+<path d="M150 58C146 48 133 42 135 31C137 23 147 23 150 30C152 21 162 20 164 28C167 39 157 47 150 58C158 62 168 64 173.3 73.3" stroke-width="1.5" stroke-linejoin="round"/>
+<g transform="translate(-9 5)"><path d="M22 108C30 128 40 150 62 170" stroke-width="1.1"/>
+<g fill="{VERDE}" stroke="none">{"".join(foglie)}</g></g>
+<g fill="{VERDE}" stroke="none" font-family="Cormorant Garamond,serif" font-weight="600" text-anchor="middle" style="font-variant-numeric:lining-nums">
+<text x="76" y="113" font-size="54">{i1}</text><text x="125" y="113" font-size="54">{i2}</text>
+<text x="102" y="142" font-size="13" letter-spacing="2" font-weight="600">{data}</text></g>
+<path d="M100 66v53" stroke-width="1.6"/></svg>"""
 
 
 def leggi_config(cartella: Path) -> dict:
@@ -115,7 +127,7 @@ body{{background:#ddd;font-family:Jost,sans-serif;font-weight:300;color:#3A3530}
 .pagina::before{{content:"";position:absolute;inset:7mm;border:.3mm solid #D4C5B0}}
 .pagina::after{{content:"";position:absolute;inset:8.4mm;border:.15mm solid #E6DCC8}}
 .occhiello{{font-size:7pt;font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:#9B8B6F}}
-.sigillo{{width:25mm;height:auto;margin-bottom:6mm}}
+.sigillo{{width:36mm;height:auto;margin-bottom:4mm}}
 .nomi{{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:38pt;line-height:1.02;margin:3mm 0 1mm}}
 .e{{font-family:'Cormorant Garamond',serif;font-style:italic;color:#9B8B6F;font-size:18pt;line-height:1}}
 .rametto{{width:22mm;height:5.5mm;color:#6B7A66;margin:5mm auto}}
@@ -154,7 +166,7 @@ body{{background:#ddd;font-family:Jost,sans-serif;font-weight:300;color:#3A3530}
 </style></head><body>
 
 <section class="pagina">
-  {sigillo(*c["iniziali"])}
+  {monogramma(*c["iniziali"], d.strftime("%d/%m/%Y"))}
   <div class="occhiello">Ci sposiamo</div>
   <div class="nomi">{s1}</div><div class="e">&amp;</div><div class="nomi">{s2}</div>
   {RAMETTO}
