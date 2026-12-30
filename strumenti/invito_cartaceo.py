@@ -8,6 +8,7 @@ Legge i dati da inviti/<sposi>/config.js (serve Node.js) e crea
 in cartaceo/<sposi>/ due versioni: invito-cartaceo.pdf (retro con QR)
 e invito-cartaceo-completo.pdf (retro con tutte le informazioni, per chi non usa il telefono) (serve Playwright).
 """
+import base64
 import io
 import json
 import re
@@ -104,6 +105,10 @@ def html(c: dict, url: str, completo: bool = False) -> str:
     ora = d.strftime("ore %H:%M").replace(":", ".")
     cit = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", c["citazioneApertura"]).replace("\n", "<br>")
     luogo = c["luogo"]
+    png = Path(c.get("_cartella", ".")) / "monogramma.png"
+    # se gli sposi hanno un loro monogramma (cartaceo/<sposi>/monogramma.png) si usa quello
+    simbolo = (f'<img class="sigillo mono" src="data:image/png;base64,{base64.b64encode(png.read_bytes()).decode()}" alt="">'
+               if png.exists() else monogramma(*c["iniziali"], d.strftime("%d/%m/%Y")))
     retro = retro_completo(c) if completo else f"""<section class="pagina">
   <div class="occhiello">Tutti i dettagli</div>
   <div class="titolo">Il nostro invito digitale</div>
@@ -128,6 +133,7 @@ body{{background:#ddd;font-family:Jost,sans-serif;font-weight:300;color:#3A3530}
 .pagina::after{{content:"";position:absolute;inset:8.4mm;border:.15mm solid #E6DCC8}}
 .occhiello{{font-size:7pt;font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:#9B8B6F}}
 .sigillo{{width:36mm;height:auto;margin-bottom:4mm}}
+.sigillo.mono{{width:34mm}}
 .nomi{{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:38pt;line-height:1.02;margin:3mm 0 1mm}}
 .e{{font-family:'Cormorant Garamond',serif;font-style:italic;color:#9B8B6F;font-size:18pt;line-height:1}}
 .rametto{{width:22mm;height:5.5mm;color:#6B7A66;margin:5mm auto}}
@@ -166,7 +172,7 @@ body{{background:#ddd;font-family:Jost,sans-serif;font-weight:300;color:#3A3530}
 </style></head><body>
 
 <section class="pagina">
-  {monogramma(*c["iniziali"], d.strftime("%d/%m/%Y"))}
+  {simbolo}
   <div class="occhiello">Ci sposiamo</div>
   <div class="nomi">{s1}</div><div class="e">&amp;</div><div class="nomi">{s2}</div>
   {RAMETTO}
@@ -187,6 +193,7 @@ def main(cartella: str, url: str) -> None:
     c = leggi_config(src)
     out = Path("cartaceo") / src.name
     out.mkdir(parents=True, exist_ok=True)
+    c["_cartella"] = str(out)
     for completo, nome in ((False, "invito-cartaceo"), (True, "invito-cartaceo-completo")):
         pagina = out / f"{nome}.html"
         pagina.write_text(html(c, url, completo), encoding="utf-8")
